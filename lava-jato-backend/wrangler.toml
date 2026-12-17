@@ -1,0 +1,20 @@
+# Um único Worker serve a API (/api/*) e os arquivos do front-end (lava-jato-frontend/dist).
+# Mesmo domínio para os dois = cookies SameSite=Strict e CSP "connect-src 'self'" funcionam.
+name = "lava-jato-jeova-jireh"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "../lava-jato-frontend/dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Depois de `npx wrangler d1 create lavajato`, troque o database_id pelo valor real.
+[[d1_databases]]
+binding = "DB"
+database_name = "lavajato"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
