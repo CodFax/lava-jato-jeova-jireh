@@ -62,7 +62,26 @@ npm run lint && npm test && npm run deploy
 
 Para usar um domínio próprio: painel da Cloudflare → Workers → `lava-jato-jeova-jireh` → Domínios e rotas.
 
-## 7. Conferir depois de publicar
+## 7. Backup
+
+- **Automático**: o D1 guarda o histórico dos últimos **7 dias** (Time Travel, plano gratuito). Para voltar o banco a um momento:
+
+  ```bash
+  npx wrangler d1 time-travel info DB                          # estado atual
+  npx wrangler d1 time-travel restore DB --timestamp=2026-12-20T10:00:00-03:00
+  ```
+
+  A restauração devolve um "bookmark" do estado anterior, então dá para desfazer.
+
+- **Manual** (recomendado uma vez por semana), na raiz:
+
+  ```bash
+  npm run db:backup
+  ```
+
+  Gera `lava-jato-backend/backups/AAAA-MM-DD_HHMM.sql`. O arquivo tem **dados pessoais**: suba para um lugar seguro do dono (ex.: Google Drive), apague a cópia local e respeite o prazo de guarda definido em [seguranca/SECURITY-RULES.md](seguranca/SECURITY-RULES.md).
+
+## 8. Conferir depois de publicar
 
 - Fazer um agendamento de teste, ver o horário bloqueado e cancelar pelo painel.
 - Entrar no painel com o e-mail do dono e tentar com outro e-mail (deve ser recusado).

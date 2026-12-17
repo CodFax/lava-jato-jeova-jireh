@@ -63,7 +63,7 @@ plano gratuito), sem abrir mão de segurança e das regras da LGPD.
 - Dias e horários de atendimento, com pausa de almoço
 - Serviços e preços
 - Bloqueio de folgas, feriados e imprevistos (avisa se já há agendamento no período)
-- Dados de cliente (LGPD): consultar, baixar em JSON e apagar tudo de um WhatsApp
+- Dados de cliente (LGPD): consultar, corrigir, baixar em JSON e apagar tudo de um WhatsApp
 
 **Integrações (opcionais)**
 - Espelhamento do agendamento na Google Agenda do dono
@@ -203,6 +203,7 @@ Site em `http://localhost:5173` e API em `http://localhost:8787/api`
 | `npm test` | Testes da API |
 | `npm run lint` | ESLint nos dois projetos |
 | `npm run build` | Gera o site em `lava-jato-frontend/dist` |
+| `npm run db:backup` | Exporta o banco de produção para `lava-jato-backend/backups/` (fora do Git) |
 | `npm run deploy` | Build + publicação na Cloudflare (passo a passo em [docs/deploy.md](docs/deploy.md)) |
 
 ### Acesso ao painel
@@ -243,7 +244,7 @@ como URI de redirecionamento no cliente OAuth.
 - **LGPD no código, não só no texto**: aceite gravado com data e
   versão da política, telefone do titular enviado no corpo de um POST
   (nunca na URL), anonimização após 180 dias e exportação/exclusão
-  pelo painel.
+  pelo painel, além da correção de nome e WhatsApp.
 - **Proteções sem biblioteca extra**: CSRF barrado exigindo JSON nas
   escritas (415), corpo limitado a 16 KB (413), limite de tentativas
   no login guardando só o HMAC do IP, e cabeçalhos de segurança (CSP,

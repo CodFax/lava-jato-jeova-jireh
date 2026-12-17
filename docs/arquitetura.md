@@ -32,6 +32,7 @@ Em desenvolvimento, a API roda em Node (`src/server.js`, com `@hono/node-server`
 | `GET`/`PUT /api/painel/configuracoes` | dono | Regras, horários e serviços |
 | `GET`/`POST`/`DELETE /api/painel/bloqueios(/:id)` | dono | Folgas e feriados |
 | `POST /api/painel/titulares/consulta` | dono | Dados de um cliente (LGPD) |
+| `POST /api/painel/titulares/correcao` | dono | Corrige nome e/ou WhatsApp de um cliente (LGPD) |
 | `POST /api/painel/titulares/exclusao` | dono | Apaga os dados de um cliente (LGPD) |
 
 ## Como a vaga é garantida
@@ -60,5 +61,6 @@ Nunca edite uma migration já aplicada em produção: crie a próxima (`0003_...
 
 - `disponibilidade.test.js`: grade de horários e fuso de Brasília.
 - `agendamentoValidator.test.js`: validação e aceite da política.
+- `titularValidator.test.js`: correção de dados do titular.
 - `sessao.test.js`: assinatura e permissão da sessão.
 - `app.test.js`: proteções HTTP (401, 415, 413, 404, login OAuth) sem precisar de banco.
