@@ -18,7 +18,7 @@
 <br>
 
 <p align="center">
-  <img alt="Lava Jato Jeová Jireh — hero com o carro sendo lavado pela rolagem" src="docs/preview.jpg" width="100%">
+  <img alt="Lava Jato Jeová Jireh — carro passando pelo túnel de lavagem, coberto de espuma" src="docs/preview.jpg" width="100%">
 </p>
 
 ---
@@ -29,12 +29,14 @@ O **Lava Jato Jeová Jireh** é um projeto real para cliente: um site
 para um lava jato de carros e motos em Juiz de Fora-MG, com
 agendamento online dentro da própria página e um painel para o dono.
 
-A direção criativa escolhida foi a **"Neon Noturno"**: o carro chega
-sujo e sai brilhando. No hero, uma linha de luz verde atravessa a foto
-do carro conforme a pessoa rola a página, revelando a mesma foto limpa,
-e a palavra "sujos." vira "brilhando.". A ideia foi ter **uma** cena
-de assinatura bem feita e deixar o resto limpo e rápido, sem virar um
-carnaval de animações.
+A direção criativa atual é o **"Túnel de Lavagem"**: conforme a
+pessoa rola a página, o carro sujo (foto real) atravessa três arcos de
+luz (água, espuma e brilho) e sai limpo, e a palavra "sujos." vira
+"brilhando.". Logo depois, o visitante pode **passar o dedo** no carro
+e limpá-lo ele mesmo. Tudo isso sem sequestrar a rolagem e com os
+botões de agendar visíveis desde o primeiro instante. A primeira
+direção ("Neon Noturno") continua no código como legado comentado; o
+histórico está em [docs/direcao-criativa.md](docs/direcao-criativa.md).
 
 O projeto tem uma restrição comercial forte: é cobrado por mensalidade
 baixa, sem taxa de implantação. Por isso toda a arquitetura foi
@@ -46,15 +48,17 @@ plano gratuito), sem abrir mão de segurança e das regras da LGPD.
 ## 🧰 Funcionalidades
 
 **Área do cliente**
-- Hero cinematográfico: o carro é "lavado" pela rolagem (sem sequestrar o scroll)
-- Serviços com preço claro e botão de agendar
-- Agendamento em 4 passos: serviço, dia, horário e dados
+- Túnel de lavagem: o carro passa por água, espuma e brilho conforme a rolagem (sem sequestrar o scroll)
+- "Passe o dedo": o visitante limpa o carro com o dedo ou o mouse (com botão "Limpar tudo" como alternativa)
+- Serviços em fichas com desenho em neon, preço claro e botão de agendar
+- Agendamento em 4 passos com barra de etapas: serviço, dia, horário e dados
 - Só aparecem dias e horários realmente livres (expediente, pausa, folgas e capacidade)
 - O horário reservado fica bloqueado na hora para os outros clientes
 - Agenda atualizada a cada 30 segundos enquanto a pessoa escolhe
 - Confirmação com botão de WhatsApp (mensagem pronta) e arquivo `.ics` para a agenda do celular
 - Aceite obrigatório da Política de Privacidade (caixa desmarcada, data e versão gravadas)
-- Páginas de Política de Privacidade e Termos de Uso
+- Mapa ilustrativo do endereço (sem Google Maps embutido, sem rastreador) e botão para o mapa real
+- Páginas de Política de Privacidade e Termos de Uso, com transição suave a partir do site
 
 **Painel do dono** (`/painel`)
 - Login com a conta Google do dono (nenhuma senha guardada no sistema)
@@ -71,7 +75,7 @@ plano gratuito), sem abrir mão de segurança e das regras da LGPD.
 
 **Geral**
 - Responsivo (360 px até desktop)
-- `prefers-reduced-motion` e telas baixas mostram o carro limpo direto, sem animação
+- `prefers-reduced-motion` e telas baixas mostram o carro limpo direto, sem animação nem entradas animadas
 - Nenhum rastreador, analytics ou fonte externa
 - Dados dos agendamentos anonimizados após 180 dias
 
@@ -129,7 +133,7 @@ lava-jato-frontend/
   src/
     pages/         # Landing, Privacidade, Termos e Painel
     components/    # Button, Container, Eyebrow (genéricos)
-      landing/     # Header, HeroSection, Servicos, Agendamento, Localizacao, Rodape...
+      landing/     # Header, TunelSection, PasseODedo, Servicos, Agendamento, Localizacao, Rodape (HeroSection = legado)
       painel/      # LoginPainel e as abas Agenda, Horarios, Bloqueios, DadosCliente
       legal/       # layout das páginas legais
     services/      # chamadas à API (tudo passa pelo apiClient.js)
@@ -287,3 +291,10 @@ Documentando porque fazem parte do processo, não só o resultado final:
 - **"Quinta-Feira, 17 De Dezembro"** — o `text-transform: capitalize`
   colocava maiúscula em todas as palavras. Resolvido deixando só a
   primeira letra maiúscula na formatação da data.
+- **Túnel parado no fim** — com `invalidateOnRefresh`, o GSAP regravava
+  o "início" das variáveis CSS já no estado final e a cena não andava.
+  Resolvido com um roteiro de `fromTo` (início e fim explícitos).
+- **"destroy is not a function" nas páginas legais** — no Chrome atual
+  `window.scrollTo()` devolve uma Promise, e o efeito
+  `useEffect(() => window.scrollTo(0, 0))` a entregava ao React como
+  função de limpeza. Resolvido colocando o corpo do efeito entre chaves.
