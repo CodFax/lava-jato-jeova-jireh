@@ -41,8 +41,16 @@ export const GlobalStyles = createGlobalStyle`
     clip: rect(0 0 0 0); white-space: nowrap;
   }
 
+  /* Transição suave entre páginas (links com viewTransition, ex.: site ↔ Política). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+    animation-timing-function: ${({ theme }) => theme.motion.easeOut};
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     *, *::before, *::after {
       animation-duration: .001ms !important;
       animation-iteration-count: 1 !important;
