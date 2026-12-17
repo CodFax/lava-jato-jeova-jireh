@@ -1,0 +1,9 @@
+# Fim de linha LF em todo o repositório (igual ao .editorconfig)
+* text=auto eol=lf
+
+# Binários
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff binary
+*.woff2 binary
