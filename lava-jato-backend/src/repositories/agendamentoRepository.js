@@ -1,0 +1,87 @@
+// Acesso ao banco: agendamentos (tabela bookings).
+// O índice único uq_booking_slot (date, time, slot_no) é o que impede reserva dupla.
+
+export async function contarPorHorario(db, from, to) {
+  const { results } = await db
+    .prepare(
+      "SELECT date, time, COUNT(*) AS n FROM bookings WHERE status = 'confirmed' AND date BETWEEN ? AND ? GROUP BY date, time",
+    )
+    .bind(from, to)
+    .all()
+  return Object.fromEntries(results.map((row) => [`${row.date}|${row.time}`, row.n]))
+}
+
+export async function contarFuturosPorTelefone(db, phone, fromDate) {
+  const row = await db
+    .prepare("SELECT COUNT(*) AS n FROM bookings WHERE phone = ? AND status = 'confirmed' AND date >= ?")
+    .bind(phone, fromDate)
+    .first()
+  return row.n
+}
+
+// Lança erro com "UNIQUE" na mensagem se a vaga já estiver ocupada.
+export function inserir(db, agendamento) {
+  const { id, serviceId, date, time, slotNo, name, phone, consentAt, consentVersion } = agendamento
+  return db
+    .prepare(
+      `INSERT INTO bookings (id, service_id, date, time, slot_no, name, phone, consent_at, consent_version)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(id, serviceId, date, time, slotNo, name, phone, consentAt, consentVersion)
+    .run()
+}
+
+export async function listarConfirmadosAPartirDe(db, fromDate) {
+  const { results } = await db
+    .prepare(
+      `SELECT b.id, b.date, b.time, b.name, b.phone, s.name AS service_name, s.price_cents
+         FROM bookings b JOIN services s ON s.id = b.service_id
+        WHERE b.date >= ? AND b.status = 'confirmed'
+        ORDER BY b.date, b.time, b.slot_no`,
+    )
+    .bind(fromDate)
+    .all()
+  return results
+}
+
+export async function cancelar(db, id) {
+  const result = await db
+    .prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ? AND status = 'confirmed'")
+    .bind(id)
+    .run()
+  return result.meta.changes > 0
+}
+
+export async function contarConfirmadosNoPeriodo(db, from, to) {
+  const row = await db
+    .prepare("SELECT COUNT(*) AS n FROM bookings WHERE status = 'confirmed' AND date BETWEEN ? AND ?")
+    .bind(from, to)
+    .first()
+  return row.n
+}
+
+export async function listarPorTelefone(db, phone) {
+  const { results } = await db
+    .prepare(
+      `SELECT b.id, b.date, b.time, b.name, b.phone, b.status, b.created_at, b.consent_at, b.consent_version,
+              s.name AS service_name
+         FROM bookings b JOIN services s ON s.id = b.service_id
+        WHERE b.phone = ? ORDER BY b.date DESC, b.time DESC`,
+    )
+    .bind(phone)
+    .all()
+  return results
+}
+
+export async function apagarPorTelefone(db, phone) {
+  const { results } = await db.prepare('SELECT id FROM bookings WHERE phone = ?').bind(phone).all()
+  await db.prepare('DELETE FROM bookings WHERE phone = ?').bind(phone).run()
+  return results.map((row) => row.id)
+}
+
+export function anonimizarAntesDe(db, cutoffDate) {
+  return db
+    .prepare("UPDATE bookings SET name = '[removido]', phone = '' WHERE date < ? AND phone <> ''")
+    .bind(cutoffDate)
+    .run()
+}
