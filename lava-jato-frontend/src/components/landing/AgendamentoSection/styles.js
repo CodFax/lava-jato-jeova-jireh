@@ -266,6 +266,13 @@ export const Done = styled.div`
   h3 { font-size: clamp(2rem, 5vw, 3rem); color: ${({ theme }) => theme.colors.green}; }
 `
 
+// Alternativa discreta ao Google Agenda (arquivo .ics).
+export const OutraAgenda = styled.p`
+  font-size: 0.9rem;
+  color: ${({ theme }) => theme.colors.muted};
+  a { color: ${({ theme }) => theme.colors.text}; }
+`
+
 const desenharTraco = keyframes`
   to { stroke-dashoffset: 0; }
 `

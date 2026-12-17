@@ -70,7 +70,7 @@ export async function criarAgendamento(env, dados) {
       date: booking.date,
       time: booking.time,
       name: booking.name,
-      service: { id: servico.id, name: servico.name, price_cents: servico.price_cents },
+      service: { id: servico.id, name: servico.name, price_cents: servico.price_cents, duration_min: servico.duration_min },
     },
     tarefasPosteriores,
   }

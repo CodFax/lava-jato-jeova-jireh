@@ -2,8 +2,8 @@ import Button from '../../Button'
 import { NEGOCIO } from '../../../constants/negocio'
 import { formatarDiaLongo, formatarPreco } from '../../../utils/formatters'
 import { linkWhatsApp } from '../../../utils/whatsapp'
-import { linkArquivoAgenda } from '../../../utils/arquivoAgenda'
-import { Panel, Done, CheckAnimado, Summary, Actions } from './styles'
+import { linkArquivoAgenda, linkGoogleAgenda } from '../../../utils/agenda'
+import { Panel, Done, CheckAnimado, Summary, Actions, OutraAgenda } from './styles'
 
 // Tela exibida depois que o horário foi reservado.
 export default function Confirmacao({ agendamento, onNovo }) {
@@ -31,11 +31,15 @@ export default function Confirmacao({ agendamento, onNovo }) {
         <p>Para ter a confirmação no seu WhatsApp, toque no botão abaixo e envie a mensagem para o lava jato.</p>
         <Actions>
           <Button href={linkWhatsApp(mensagem)} external>Confirmar no WhatsApp</Button>
-          <Button variant="ghost" href={linkArquivoAgenda(agendamento)} download="agendamento-lava-jato.ics">
-            Salvar na minha agenda
+          <Button variant="ghost" href={linkGoogleAgenda(agendamento)} external>
+            Adicionar ao Google Agenda
           </Button>
           <Button variant="ghost" onClick={onNovo}>Fazer outro agendamento</Button>
         </Actions>
+        <OutraAgenda>
+          Usa iPhone ou Outlook?{' '}
+          <a href={linkArquivoAgenda(agendamento)} download="agendamento-lava-jato.ics">Salve na agenda do aparelho</a>.
+        </OutraAgenda>
       </Done>
     </Panel>
   )

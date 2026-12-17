@@ -52,7 +52,7 @@ plano gratuito), sem abrir mão de segurança e das regras da LGPD.
 - Só aparecem dias e horários realmente livres (expediente, pausa, folgas e capacidade)
 - O horário reservado fica bloqueado na hora para os outros clientes
 - Agenda atualizada a cada 30 segundos enquanto a pessoa escolhe
-- Confirmação com botão de WhatsApp (mensagem pronta) e arquivo `.ics` para a agenda do celular
+- Confirmação com botão de WhatsApp (mensagem pronta), "Adicionar ao Google Agenda" (evento já preenchido; sem nome nem telefone na URL) e arquivo `.ics` para iPhone/Outlook
 - Aceite obrigatório da Política de Privacidade (caixa desmarcada, data e versão gravadas)
 - Mapa ilustrativo do endereço (sem Google Maps embutido, sem rastreador) e botão para o mapa real
 - Páginas de Política de Privacidade e Termos de Uso, com transição suave a partir do site
@@ -135,7 +135,7 @@ lava-jato-frontend/
       legal/       # layout das páginas legais
     services/      # chamadas à API (tudo passa pelo apiClient.js)
     hooks/         # dados da API, título da página e animações ao rolar
-    utils/         # formatação, link do WhatsApp, arquivo .ics
+    utils/         # formatação, link do WhatsApp, links de agenda (Google e .ics)
     constants/     # dados do negócio e versão da política
     styles/        # theme.js (cores, fontes, medidas) e GlobalStyles
     assets/        # fotos do carro sujo e limpo (WebP)
