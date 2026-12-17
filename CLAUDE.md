@@ -31,6 +31,15 @@ Fluxo de uma requisição: `routes` → `middlewares` → `controllers` → `val
 - `components/Nome/`: componentes genéricos; `components/landing/`, `components/painel/`, `components/legal/`: por área.
 - `services/`: chamadas à API (tudo passa por `apiClient.js`). `hooks/`, `utils/`, `constants/`, `styles/` (tema e estilos globais).
 - Cores, fontes e medidas vêm de `styles/theme.js`. Não mude o design system sem autorização.
+- Direção visual atual: "Túnel de Lavagem" ([docs/direcao-criativa.md](docs/direcao-criativa.md)). Animação de entrada: marque `data-revelar` e use `hooks/useRevelarAoRolar.js`; sempre com alternativa para `prefers-reduced-motion`.
+
+## Código legado (não apagar)
+
+Pedido do responsável: código antigo **não é apagado**, fica comentado.
+
+- **Componente trocado por inteiro**: o arquivo antigo fica onde está, sem alterações, com um cabeçalho `// LEGADO — ...` explicando por que saiu. O `import` e o uso dele ficam comentados na página. Ex.: `components/landing/HeroSection`.
+- **Trecho trocado dentro de um arquivo em uso**: a versão anterior fica comentada logo acima da nova, marcada com `antes (Nome da direção):`. Dentro de CSS do styled-components, use `/* ... */` (nunca `//`).
+- Apagar legado só com combinação explícita do responsável.
 
 ## Segurança (obrigatório)
 

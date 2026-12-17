@@ -17,6 +17,19 @@ Um único Worker serve a API e o site (configurado em `lava-jato-backend/wrangle
 
 Em desenvolvimento, a API roda em Node (`src/server.js`, com `@hono/node-server`) usando o banco D1 local do wrangler. O Vite (porta 5173) repassa `/api` para a porta 8787.
 
+## Site (front-end)
+
+A página principal (`pages/Landing`) monta as seções em ordem: `TunelSection` → `PasseODedoSection` → `ServicosSection` → `AgendamentoSection` → `LocalizacaoSection` → `Rodape`. O porquê de cada uma está em [direcao-criativa.md](direcao-criativa.md).
+
+Animações:
+
+- **Túnel**: GSAP ScrollTrigger muda variáveis CSS; o desenho é todo CSS (`TunelSection/useAnimacaoTunel.js` + `styles.js`).
+- **Entradas das seções**: `hooks/useRevelarAoRolar.js`. Basta marcar `data-revelar` (o bloco sobe e aparece) ou `data-desenhar` em um `<svg>` com traços `pathLength="1"` (o traço é desenhado).
+- **Passe o dedo**: `PasseODedoSection/useLimparComDedo.js` (canvas + Pointer Events).
+- Tudo respeita `prefers-reduced-motion` (`utils/movimento.js`).
+
+Componentes **LEGADO** (direção anterior, sem uso, mantidos de propósito): `HeroSection` e `OndaDivisoria`. Ver a regra "Código legado" no [CLAUDE.md](../CLAUDE.md).
+
 ## Rotas da API
 
 | Método e caminho | Acesso | Para quê |
