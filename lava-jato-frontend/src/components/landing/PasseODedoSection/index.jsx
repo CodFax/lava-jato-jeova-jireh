@@ -26,7 +26,7 @@ export default function PasseODedoSection({ servicos }) {
         <Head>
           <Eyebrow>Juiz de Fora · Bairro Democrata</Eyebrow>
           <h1 id="inicio-titulo">Passe o dedo e lave</h1>
-          <p>Lavagem de carro e de moto. Arraste sobre o carro e veja a diferença; depois, escolha o dia e o horário aqui mesmo.</p>
+          <p className="descricao">Lavagem de carro e de moto. Arraste sobre o carro e veja a diferença; depois, escolha o dia e o horário aqui mesmo.</p>
         </Head>
 
         {/* Camadas: carro limpo (fundo) → foto suja até o canvas ficar pronto → canvas que o dedo apaga. */}

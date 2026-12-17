@@ -39,7 +39,7 @@ export const Head = styled.div`
   text-align: center;
   ${entrada(0)}
   h1 { font-size: clamp(2.6rem, min(9vw, 9vh), 5.2rem); }
-  p { color: ${({ theme }) => theme.colors.muted}; max-width: 52ch; font-size: clamp(1rem, 2.2vw, 1.15rem); }
+  .descricao { color: ${({ theme }) => theme.colors.muted}; max-width: 52ch; font-size: clamp(1rem, 2.2vw, 1.15rem); }
 `
 
 // A foto limpa fica embaixo; o canvas com a sujeira fica por cima e é "apagado" pelo dedo.
