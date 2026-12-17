@@ -9,7 +9,11 @@ Caminhos citados são relativos à raiz do repositório.
 
 | Data | Fonte | Link | O que foi usado |
 |---|---|---|---|
-| 16/12/2026 | OWASP Top 10:2025 (oficial) | https://owasp.org/Top10/2025/ | Categorias confirmadas: A01 Broken Access Control (inclui SSRF), A02 Security Misconfiguration, A03 Software Supply Chain Failures (nova), A10 Mishandling of Exceptional Conditions (nova); Logging & Alerting Failures na lista. **Posições A04–A09 não conferidas na fonte oficial**: revisar antes de publicar. |
+| 16/12/2026 | OWASP Top 10:2025 (oficial) | https://owasp.org/Top10/2025/ | Categorias confirmadas: A01 Broken Access Control (inclui SSRF), A02 Security Misconfiguration, A03 Software Supply Chain Failures (nova), A10 Mishandling of Exceptional Conditions (nova). |
+| 17/12/2026 | OWASP Top 10:2025: introdução oficial + análise da Qualys | https://owasp.org/Top10/2025/0x00_2025-Introduction/ · https://blog.qualys.com/qualys-insights/2026/06/15/what-changed-in-owasp-top-10-2025-and-recommendations-for-each-category | Posições A04–A09 conferidas: A04 Cryptographic Failures, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A08 Software or Data Integrity Failures, A09 Logging & Alerting Failures. Como cada uma está coberta: seção 2. |
+| 17/12/2026 | Avisos do Hono em 2026 (GitLab Advisory Database, OSV, Snyk) | https://advisories.gitlab.com/npm/hono/CVE-2026-24473/ · https://osv.dev/vulnerability/GHSA-gq3j-xvxp-8hrf · https://security.snyk.io/vuln/SNYK-JS-HONO-17356391 | Avisos em JWT/JWK, serveStatic, cache, cookies, basicAuth, ipRestriction e adaptadores AWS. O projeto **não usa** esses middlewares (usa só bodyLimit, secureHeaders e cookie com domínio/caminho fixos) e está no Hono **4.13.27**, posterior a todas as correções encontradas. |
+| 17/12/2026 | Cloudflare D1: Time Travel e limites | https://developers.cloudflare.com/d1/reference/time-travel/ · https://developers.cloudflare.com/d1/platform/limits | Recuperação de qualquer minuto dos últimos **7 dias** no plano Free (30 no pago), sem custo. Base do procedimento de backup (seção 2). |
+| 17/12/2026 | `npm audit` na raiz (workspaces) | — | **0 vulnerabilidades**. |
 | 16/12/2026 | Cobertura do lançamento (The Register) | https://www.theregister.com/2025/11/11/new_owasp_top_ten_broken/ | Confirma A01 Broken Access Control no topo. |
 | 16/12/2026 | Cloudflare Workers: limites | https://developers.cloudflare.com/workers/platform/limits | Plano Free: **10 ms de CPU por requisição** e 100 mil requisições/dia. Decidiu o modelo de login (ver seção 5). |
 | 16/12/2026 | OWASP Password Storage Cheat Sheet | https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html | Argon2id m=19 MiB, t=2, p=1. Medido: ~236 ms de CPU por verificação, inviável no plano Free. Por isso o projeto **não guarda senha** (login com Google). |
@@ -36,6 +40,22 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 | Reserva dupla | Índice único `(date, time, slot_no)` para agendamentos confirmados. Testado com 4 reservas simultâneas no mesmo horário (capacidade 2): 2 aceitas, 2 recusadas com 409. |
 | A03: cadeia de suprimentos | `package-lock.json` versionado na raiz (workspaces), `npm audit` limpo, poucas dependências de produção (hono; no front react, react-dom, react-router, styled-components, gsap, @fontsource). Scripts de instalação do esbuild e do workerd não foram liberados. |
 | HTTPS | Cloudflare serve só HTTPS + HSTS. |
+| Backup | Automático: Time Travel do D1 (7 dias no plano Free). Manual: `npm run db:backup` exporta o banco de produção para `lava-jato-backend/backups/` (fora do Git, porque tem dados pessoais). Procedimento em `docs/deploy.md`. |
+
+### Cobertura do OWASP Top 10:2025
+
+| Categoria | Como está coberta |
+|---|---|
+| A01 Broken Access Control | `requireAdmin` em toda rota do painel; e-mail reconferido a cada requisição. |
+| A02 Security Misconfiguration | `_headers` (CSP, HSTS etc.), `secureHeaders`, `no-store` na API, `noindex` no painel. |
+| A03 Software Supply Chain Failures | Lockfile, `npm audit` limpo, poucas dependências, scripts de instalação não liberados. |
+| A04 Cryptographic Failures | Sem senha guardada; HMAC-SHA256 com segredo do servidor; PKCE S256; HTTPS + HSTS; comparação em tempo constante. |
+| A05 Injection | SQL só com `.bind()`; validação no servidor; React escapa a saída; sem `dangerouslySetInnerHTML`. |
+| A06 Insecure Design | Vaga garantida pelo índice único do banco; limite de 3 agendamentos futuros por WhatsApp; campo-isca anti-robô. |
+| A07 Authentication Failures | Login delegado ao Google (com 2FA dele); `state` + `nonce` + PKCE; cookie `HttpOnly; Secure; SameSite=Strict`; limite de tentativas. |
+| A08 Software or Data Integrity Failures | Sessão e fluxo OAuth assinados com HMAC; `id_token` lido direto do endpoint do Google por TLS e com `aud`/`iss`/`exp` conferidos. |
+| A09 Logging & Alerting Failures | Log estruturado em JSON sem dados pessoais; observabilidade do Worker ligada (`[observability]`). **Pendente**: alerta de erro (ex.: notificação da Cloudflare). |
+| A10 Mishandling of Exceptional Conditions | Tratador central de erros com mensagem genérica; tarefas em segundo plano com `catch` e log. |
 
 ## 3. O que foi aplicado (LGPD / consumidor)
 
@@ -44,12 +64,40 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - **Menores**: sem conteúdo restrito, sem rede social embutida, sem anúncio. A Política pede agendamento por maior de 18 anos ou responsável. Nenhum rastreador.
 - **Mínimo necessário**: nome, WhatsApp, serviço, data/hora e registro do aceite.
 - **Prazo de guarda**: 180 dias após a data do agendamento, nome e telefone são anonimizados (`src/services/retencaoService.js`). Tentativas de login: 1 dia.
-- **Direitos do titular**: aba "Dados de cliente" no painel para consultar, **baixar (JSON)** e **apagar** tudo de um WhatsApp (também apaga os eventos na agenda). O telefone vai no corpo de um POST, **nunca na URL**.
+- **Direitos do titular**: aba "Dados de cliente" no painel para consultar, **corrigir** (nome e WhatsApp, também nos eventos futuros da agenda), **baixar (JSON)** e **apagar** tudo de um WhatsApp (também apaga os eventos na agenda). O telefone vai no corpo de um POST, **nunca na URL**.
 - **Rastreadores**: nenhum. Fontes servidas pelo próprio site. Sem analytics, pixel ou SDK de anúncio.
 - **Fornecedores (operadores)**: Cloudflare (hospedagem e banco), Google (login e agenda do dono), Resend (e-mail ao dono, opcional). Listados na Política. **Pendente**: guardar os DPAs.
 - **Transparência**: rodapé e páginas `/privacidade` e `/termos` com nome, endereço, e-mail e contato. Preço sem taxa extra; pagamento no local (sem compra online, então não há fluxo de arrependimento de 7 dias; cancelamento grátis pelo WhatsApp).
 - **Denúncias e direito autoral**: canal pelo e-mail informado na Política.
 - **Licenças**: Barlow e Barlow Condensed (SIL OFL 1.1); GSAP (licença sem custo da GreenSock/Webflow; conferir termos atuais antes de publicar). **Foto do carro do hero**: enviada pelo responsável do projeto (original em `docs/referencias/`, fora do Git), **origem e licença não confirmadas**. Se for banco de imagens, precisa de licença; e não deve ser apresentada como serviço feito pelo lava jato.
+
+### Checklist das regras internas de LGPD e consumidor (17/12/2026)
+
+| # | Regra | Situação |
+|---|---|---|
+| 1 | Caixa desmarcada para Termos e Política | ✅ No agendamento (não existe cadastro de conta). |
+| 2 | Registrar data, hora e versão aceita | ✅ `consent_at` e `consent_version`. |
+| 3 | Marketing separado e opcional | ➖ Não há marketing. |
+| 4 | Crianças e adolescentes | ✅ Política pede maior de 18 anos ou responsável; nada é direcionado a menores. ⚠️ Revisão do advogado. |
+| 5 | ECA Digital | ✅ Sem conteúdo restrito, rede social ou anúncio; nenhum rastreador. Lei não conferida na fonte oficial. |
+| 6 | Só o necessário | ✅ Nome, WhatsApp, serviço, data/hora e aceite. |
+| 7 | Prazo de guarda de cada dado | ✅ Agendamentos 180 dias; tentativas de login 1 dia; Time Travel 7 dias. ⏳ Definir por quanto tempo guardar os backups manuais (sugestão: 30 dias). |
+| 8 | Acessar, corrigir, baixar e apagar | ✅ Aba "Dados de cliente" no painel. |
+| 9 | Rastreadores só após aceite | ✅ Não há rastreadores, então não há banner. |
+| 10 | Revisar SDKs, analytics e pixels | ✅ Nenhum. |
+| 11 | Não treinar IA com dados | ✅ Declarado na Política. |
+| 12 | Contrato com fornecedores e lista pública | ✅ Lista na Política. ⏳ Guardar os DPAs. |
+| 13 | Incidente: ANPD e usuários em 3 dias úteis; registro por 5 anos | ✅ Procedimento na seção 4. |
+| 14 | Nome, CNPJ/CPF, endereço, e-mail e contato | ⏳ Falta o CNPJ ou CPF. |
+| 15 | Canal de privacidade | ✅ E-mail na Política. |
+| 16 | Arrependimento de 7 dias | ➖ Não há compra online (pagamento no local); cancelamento grátis. |
+| 17 | Sem taxas escondidas | ✅ Termos: preço do site, sem taxa extra. |
+| 18 | Assinatura | ➖ Não há. |
+| 19 | Descadastro em e-mail de marketing | ➖ Não há e-mail de marketing. |
+| 20 | SLA real, nunca 100% | ✅ Termos dizem que o site pode ficar fora do ar. |
+| 21 | Sem avaliação falsa ou selo falso | ✅ Nenhuma avaliação, número ou selo no site. |
+| 22 | Licenças de código, fontes e imagens | ✅ Fontes OFL; dependências de código aberto. ⏳ Foto do carro. |
+| 23 | Canal de denúncia e direito autoral | ✅ E-mail na Política (seção 9). |
 
 ## 4. Incidente de segurança (procedimento)
 
@@ -67,7 +115,10 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - [ ] **CNPJ ou CPF** do responsável (rodapé e políticas mostram "(a informar)").
 - [ ] Origem e licença da foto do carro.
 - [ ] Revisão de advogado da Política e dos Termos.
-- [ ] Conferir posições A04–A09 do OWASP Top 10:2025 na fonte oficial e repetir `npm audit`.
-- [ ] Backup: confirmar o Time Travel do D1 e exportar o banco periodicamente (`wrangler d1 export`).
+- [x] Conferir posições A04–A09 do OWASP Top 10:2025 e repetir `npm audit` (17/12/2026).
+- [x] Procedimento de backup: Time Travel + `npm run db:backup` (17/12/2026).
+- [ ] Definir o prazo de guarda dos backups manuais e onde ficam guardados.
+- [ ] Ligar um alerta de erros do Worker no painel da Cloudflare (A09).
 - [ ] Guardar DPAs (Cloudflare, Google, Resend).
+- [ ] Repetir esta pesquisa e o `npm audit` no dia da publicação.
 - [ ] Avaliar as atualizações grandes ainda não feitas: Hono 5, React 19, React Router 8.
