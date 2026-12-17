@@ -1,3 +1,7 @@
+// LEGADO — direção "Neon Noturno" (até 17/12/2026).
+// Não é mais usado na Landing: foi substituído na direção "Túnel de Lavagem" (ver docs/direcao-criativa.md).
+// Mantido de propósito, sem alterações, para consulta ou para voltar atrás. Não apagar sem combinar com o responsável.
+
 import styled, { keyframes } from 'styled-components'
 
 const deslizar = keyframes`
