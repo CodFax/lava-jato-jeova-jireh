@@ -1,5 +1,10 @@
-import styled from 'styled-components'
+// antes (Neon Noturno): import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 import Container from '../../Container'
+
+const encherBarra = keyframes`
+  to { transform: scaleX(1); }
+`
 
 export const Bar = styled.header`
   position: fixed;
@@ -8,6 +13,27 @@ export const Bar = styled.header`
   background: linear-gradient(to bottom, rgba(5, 7, 11, 0.92), rgba(5, 7, 11, 0.55));
   backdrop-filter: blur(10px);
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
+
+  /* linha de neon que enche conforme a página é rolada (só CSS; navegador sem suporte não mostra) */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, ${({ theme }) => theme.colors.water}, ${({ theme }) => theme.colors.green});
+    transform-origin: left;
+    transform: scaleX(0);
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    &::after {
+      display: block;
+      animation: ${encherBarra} linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 `
 
 export const Row = styled(Container)`

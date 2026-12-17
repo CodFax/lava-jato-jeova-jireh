@@ -1,11 +1,15 @@
 import { Link } from 'react-router'
 import { NEGOCIO } from '../../../constants/negocio'
-import { Footer, Grid } from './styles'
+// antes (Neon Noturno): import { Footer, Grid } from './styles'
+import { Footer, Marca, Grid } from './styles'
 
 // Identificação exigida (CDC/LGPD): nome, CNPJ/CPF, endereço, e-mail e contato.
 export default function Rodape() {
   return (
     <Footer>
+      <Marca aria-hidden="true">
+        Jeová <b>Jireh</b>
+      </Marca>
       <Grid>
         <div>
           <b>{NEGOCIO.nome}</b>
@@ -20,9 +24,10 @@ export default function Rodape() {
           WhatsApp {NEGOCIO.whatsappExibicao}
         </div>
         <nav aria-label="Documentos">
-          <Link to="/privacidade">Política de Privacidade</Link>
+          {/* antes (Neon Noturno): links sem viewTransition (troca de página sem transição) */}
+          <Link to="/privacidade" viewTransition>Política de Privacidade</Link>
           <br />
-          <Link to="/termos">Termos de Uso</Link>
+          <Link to="/termos" viewTransition>Termos de Uso</Link>
         </nav>
       </Grid>
     </Footer>
