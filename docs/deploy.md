@@ -21,7 +21,11 @@ No Google Cloud Console:
 
 1. Crie um projeto e configure a **tela de consentimento OAuth** (tipo Externo, só os escopos `openid` e `email`).
 2. Em **Credenciais**, crie um **ID do cliente OAuth** do tipo "Aplicativo da Web".
-3. **URIs de redirecionamento autorizados**: `https://SEU-DOMINIO/api/auth/callback` (e `http://localhost:5173/api/auth/callback` para desenvolvimento).
+3. **URIs de redirecionamento autorizados**: `https://SEU-DOMINIO/api/auth/callback` (e, para desenvolvimento, `http://localhost:5173/api/auth/callback` e `http://localhost:8790/api/auth/callback`). Deixe "Origens JavaScript autorizadas" vazio.
+4. O cliente OAuth fica no Google Cloud **do desenvolvedor**. O dono não precisa passar senha: ele só entra com a conta Google dele, e o servidor aceita apenas os e-mails de `ADMIN_EMAILS`.
+5. Enquanto o app estiver **Em teste** (Google Auth Platform → Público), adicione o Gmail do dono em **Usuários de teste**, ou clique em **Publicar app** (o painel só pede `openid` e `email`, escopos não sensíveis).
+
+Testado em 17/12/2026: login real com Google até o painel, em `http://localhost:8790/painel`.
 
 ## 3. Segredos
 

@@ -5,9 +5,12 @@
 # --- Obrigatórias ---------------------------------------------------------
 # Login do painel com Google (Google Cloud > APIs e serviços > Credenciais >
 # ID do cliente OAuth, tipo "Aplicativo da Web").
-# URIs de redirecionamento autorizados:
-#   http://localhost:5173/api/auth/callback       (desenvolvimento)
+# URIs de redirecionamento autorizados (exatamente assim, sem barra no final):
+#   http://localhost:5173/api/auth/callback       (npm run dev)
+#   http://localhost:8790/api/auth/callback       (wrangler dev --port 8790, modo produção local)
 #   https://SEU-DOMINIO/api/auth/callback         (produção)
+# Enquanto o app estiver "Em teste" no Google, cada e-mail de ADMIN_EMAILS também
+# precisa estar em Google Auth Platform > Público > Usuários de teste.
 GOOGLE_OAUTH_CLIENT_ID=
 GOOGLE_OAUTH_CLIENT_SECRET=
 # E-mails Google que podem entrar no painel, separados por vírgula
