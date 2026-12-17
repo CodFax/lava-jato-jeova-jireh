@@ -69,7 +69,7 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - **Fornecedores (operadores)**: Cloudflare (hospedagem e banco), Google (login e agenda do dono), Resend (e-mail ao dono, opcional). Listados na Política. **Pendente**: guardar os DPAs.
 - **Transparência**: rodapé e páginas `/privacidade` e `/termos` com nome, endereço, e-mail e contato. Preço sem taxa extra; pagamento no local (sem compra online, então não há fluxo de arrependimento de 7 dias; cancelamento grátis pelo WhatsApp).
 - **Denúncias e direito autoral**: canal pelo e-mail informado na Política.
-- **Licenças**: Barlow e Barlow Condensed (SIL OFL 1.1); GSAP (licença sem custo da GreenSock/Webflow; conferir termos atuais antes de publicar). **Fotos do carro** (`src/assets/images/carro/`): **fotos reais**, conforme informado pelo responsável do projeto em 17/12/2026 (originais em `docs/referencias/`, fora do Git). A foto combinada anterior (`assets/images/hero/`, origem não confirmada) só é usada pelo componente legado `HeroSection`, que não aparece mais no site. **Texturas** de água e espuma: geradas pelo próprio CSS (SVG `feTurbulence`), sem arquivo de terceiros.
+- **Licenças**: Barlow e Barlow Condensed (SIL OFL 1.1); GSAP (licença sem custo da GreenSock/Webflow; conferir termos atuais antes de publicar). **Fotos do carro** (`src/assets/images/carro/`): **fotos reais**, conforme informado pelo responsável do projeto em 17/12/2026 (originais em `docs/referencias/`, fora do Git). A foto combinada anterior (`assets/images/hero/`, origem não confirmada) só é usada pelo componente legado `HeroSection`, que não aparece mais no site.
 
 ### Checklist das regras internas de LGPD e consumidor (17/12/2026)
 
@@ -109,7 +109,7 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 ## 5. Decisões
 
 - **Mapa ilustrado em vez de Google Maps embutido** (17/12/2026): um mapa do Google em `<iframe>` carrega cookies e rastreadores de terceiros antes de qualquer consentimento (regra 9) e exigiria afrouxar a CSP (`frame-src`). O site mostra um mapa ilustrativo em SVG, marcado como "Mapa ilustrativo", e o botão "Abrir no Google Maps" leva ao mapa real só quando o visitante escolhe.
-- **Redesenho "Túnel de Lavagem" sem dependência nova** (17/12/2026): usa apenas GSAP/ScrollTrigger, que já estavam no projeto. A CSP não mudou: as texturas são `data:` (já permitido em `img-src`) e as fotos são do próprio site.
+- **Redesenho "Passe o Dedo" sem dependência nova** (17/12/2026): canvas do próprio navegador e GSAP/ScrollTrigger, que já estavam no projeto. A CSP não mudou: as fotos são do próprio site.
 - **Login com Google em vez de senha** (16/12/2026): Argon2id custa ~236 ms de CPU contra 10 ms do plano Free. Com Google, o sistema não guarda senha nenhuma e continua no plano gratuito.
 
 ## 6. Pendências antes de publicar
