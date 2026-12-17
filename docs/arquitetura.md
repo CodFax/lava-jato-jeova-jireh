@@ -27,8 +27,6 @@ Animações:
 - **Passe o dedo (abertura)**: `PasseODedoSection/useLimparComDedo.js` (canvas + Pointer Events).
 - Tudo respeita `prefers-reduced-motion` (`utils/movimento.js`).
 
-Componentes **LEGADO** (direção anterior, sem uso, mantidos de propósito): `HeroSection` e `OndaDivisoria`. Ver a regra "Código legado" no [CLAUDE.md](../CLAUDE.md).
-
 ## Rotas da API
 
 | Método e caminho | Acesso | Para quê |

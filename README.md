@@ -33,9 +33,8 @@ A direção criativa atual é o **"Passe o Dedo"**: a primeira tela
 mostra o carro sujo (foto real) e o visitante o limpa com o dedo ou o
 mouse; com 60% limpo, o resto sai sozinho e aparece o convite para
 agendar. Preços e botões de agendar ficam visíveis desde o primeiro
-instante, para quem só quer marcar o horário. A primeira
-direção ("Neon Noturno") continua no código como legado comentado; o
-histórico está em [docs/direcao-criativa.md](docs/direcao-criativa.md).
+instante, para quem só quer marcar o horário. O histórico
+das direções anteriores está em [docs/direcao-criativa.md](docs/direcao-criativa.md).
 
 O projeto tem uma restrição comercial forte: é cobrado por mensalidade
 baixa, sem taxa de implantação. Por isso toda a arquitetura foi
@@ -131,11 +130,11 @@ lava-jato-frontend/
   src/
     pages/         # Landing, Privacidade, Termos e Painel
     components/    # Button, Container, Eyebrow (genéricos)
-      landing/     # Header, PasseODedoSection, Servicos, Agendamento, Localizacao, Rodape (HeroSection = legado)
+      landing/     # Header, PasseODedoSection, Servicos, Agendamento, Localizacao, Rodape, BotaoWhatsApp
       painel/      # LoginPainel e as abas Agenda, Horarios, Bloqueios, DadosCliente
       legal/       # layout das páginas legais
     services/      # chamadas à API (tudo passa pelo apiClient.js)
-    hooks/         # useDisponibilidade, useServicos, useDocumentTitle
+    hooks/         # dados da API, título da página e animações ao rolar
     utils/         # formatação, link do WhatsApp, arquivo .ics
     constants/     # dados do negócio e versão da política
     styles/        # theme.js (cores, fontes, medidas) e GlobalStyles

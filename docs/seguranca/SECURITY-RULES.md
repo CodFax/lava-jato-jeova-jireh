@@ -69,7 +69,7 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - **Fornecedores (operadores)**: Cloudflare (hospedagem e banco), Google (login e agenda do dono), Resend (e-mail ao dono, opcional). Listados na Política. **Pendente**: guardar os DPAs.
 - **Transparência**: rodapé e páginas `/privacidade` e `/termos` com nome, endereço, e-mail e contato. Preço sem taxa extra; pagamento no local (sem compra online, então não há fluxo de arrependimento de 7 dias; cancelamento grátis pelo WhatsApp).
 - **Denúncias e direito autoral**: canal pelo e-mail informado na Política.
-- **Licenças**: Barlow e Barlow Condensed (SIL OFL 1.1); GSAP (licença sem custo da GreenSock/Webflow; conferir termos atuais antes de publicar). **Fotos do carro** (`src/assets/images/carro/`): **fotos reais**, conforme informado pelo responsável do projeto em 17/12/2026 (originais em `docs/referencias/`, fora do Git). A foto combinada anterior (`assets/images/hero/`, origem não confirmada) só é usada pelo componente legado `HeroSection`, que não aparece mais no site.
+- **Licenças**: Barlow e Barlow Condensed (SIL OFL 1.1); GSAP (licença sem custo da GreenSock/Webflow; conferir termos atuais antes de publicar). **Fotos do carro** (`src/assets/images/carro/`): **fotos reais**, conforme informado pelo responsável do projeto em 17/12/2026 (originais em `docs/referencias/`, fora do Git). A foto combinada anterior, de origem não confirmada, foi apagada do projeto.
 
 ### Checklist das regras internas de LGPD e consumidor (17/12/2026)
 

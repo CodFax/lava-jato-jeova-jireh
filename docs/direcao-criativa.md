@@ -41,25 +41,7 @@ Também: linha de progresso da rolagem no cabeçalho, botão flutuante do WhatsA
 
 # Histórico
 
-- **"Túnel de Lavagem"** (17/12/2026): testada e descartada pelo cliente no mesmo dia; removida do código.
+Direções anteriores, já removidas do código (consulta pelo Git, se precisar):
 
-## Direção "Neon Noturno" (16/12/2026 a 17/12/2026)
-
-Mantida para consulta. O código dela continua no projeto, marcado como **LEGADO** (`components/landing/HeroSection` e `components/landing/OndaDivisoria`), com o uso comentado em `pages/Landing/index.jsx`.
-
-## Ideia central
-
-O carro chega sujo e sai brilhando. A página conta isso com a rolagem: o visitante "lava" o carro ao descer.
-
-## Cenas
-
-1. **Hero (assinatura)**: fundo escuro, título "Seu carro e sua moto **sujos.**". Ao rolar, uma linha de luz verde atravessa o carro e revela a mesma foto limpa; a palavra muda para "**brilhando.**". Sem sequestrar a rolagem: o hero é `sticky` e a animação acompanha o scroll (GSAP ScrollTrigger, variável CSS `--p` de 0 a 1).
-2. **Serviços**: cartões com preço claro e botão "Agendar".
-3. **Transição com água**: uma onda discreta separa o conteúdo do agendamento.
-4. **Agendamento**: 4 passos (serviço, dia, horário, dados + aceite), confirmação com botão de WhatsApp e arquivo de agenda (.ics).
-5. **Localização e rodapé**: endereço, mapa por link, contato e dados legais.
-
-## Visual
-
-- Cores: fundo `#05070b`, verde neon `#39ff88` (ação e brilho), azul `#2f8cff` (reflexo), texto claro.
-- Foto do hero: `src/assets/images/hero/carro-sujo.webp` e `carro-limpo.webp` (856 px), recortadas da foto original combinada.
+- **"Neon Noturno"** (16/12/2026 a 17/12/2026): primeira versão. O hero escondia o carro sujo atrás de uma linha de luz verde conforme a rolagem; uma onda separava serviços e agendamento. Deixou de herança as cores, a tipografia e o neon usados até hoje.
+- **"Túnel de Lavagem"** (17/12/2026): carro atravessando arcos de água, espuma e brilho ao rolar. Testada e descartada pelo cliente no mesmo dia.

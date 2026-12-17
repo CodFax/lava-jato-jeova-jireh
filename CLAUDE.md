@@ -33,13 +33,13 @@ Fluxo de uma requisição: `routes` → `middlewares` → `controllers` → `val
 - Cores, fontes e medidas vêm de `styles/theme.js`. Não mude o design system sem autorização.
 - Direção visual atual: "Passe o Dedo" ([docs/direcao-criativa.md](docs/direcao-criativa.md)). Animação de entrada: marque `data-revelar` e use `hooks/useRevelarAoRolar.js`; sempre com alternativa para `prefers-reduced-motion`.
 
-## Código legado (não apagar)
+## Sem código morto
 
-Pedido do responsável: código antigo **não é apagado**, fica comentado.
+Decisão do responsável (17/12/2026): o projeto só guarda o que está em uso.
 
-- **Componente trocado por inteiro**: o arquivo antigo fica onde está, sem alterações, com um cabeçalho `// LEGADO — ...` explicando por que saiu. O `import` e o uso dele ficam comentados na página. Ex.: `components/landing/HeroSection`.
-- **Trecho trocado dentro de um arquivo em uso**: a versão anterior fica comentada logo acima da nova, marcada com `antes (Nome da direção):`. Dentro de CSS do styled-components, use `/* ... */` (nunca `//`).
-- Apagar legado só com combinação explícita do responsável.
+- Componente, arquivo, estilo ou função que saiu de uso é **apagado**, não comentado. O histórico fica no Git (`git log -- caminho/do/arquivo`).
+- Nada de versões antigas comentadas no código. Comentário explica o **porquê**, não guarda código.
+- Dentro de CSS do styled-components, comentário é `/* ... */` (nunca `//`).
 
 ## Segurança (obrigatório)
 
