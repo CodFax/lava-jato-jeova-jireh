@@ -13,6 +13,15 @@ export const theme = {
     blue: '#2f8cff',
     danger: '#ff6b6b',
     whatsapp: '#25d366',
+    // Direção "Túnel de Lavagem": cores das estações do túnel.
+    water: '#5ad8ff', // água (estação 1)
+    foam: '#f4f8ff', // espuma (estação 2); a estação 3 usa o green
+  },
+  // Movimento: mesma curva e tempos em todo o site.
+  motion: {
+    easeOut: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    rapido: '0.2s',
+    medio: '0.45s',
   },
   fonts: {
     display: "'Barlow Condensed', 'Arial Narrow', Impact, sans-serif",
