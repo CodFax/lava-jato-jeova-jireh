@@ -34,7 +34,7 @@ export const Head = styled.div`
 //   background: ${({ theme }) => theme.colors.bg};
 //   border: 1px solid ${({ theme }) => theme.colors.line};
 // `
-// "Painel de controle" do túnel: quadriculado fino de fundo e borda com brilho verde no topo.
+// Painel do agendamento: quadriculado fino de fundo e borda com brilho verde no topo.
 export const Panel = styled.div`
   position: relative;
   display: grid;

@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import Header from '../../components/landing/Header'
-// LEGADO (direção "Neon Noturno"): abertura antiga, trocada pelo TunelSection. Mantida, sem uso.
+// LEGADO (direção "Neon Noturno"): abertura antiga, trocada pelo PasseODedoSection. Mantida, sem uso.
 // import HeroSection from '../../components/landing/HeroSection'
-import TunelSection from '../../components/landing/TunelSection'
 import PasseODedoSection from '../../components/landing/PasseODedoSection'
 import ServicosSection from '../../components/landing/ServicosSection'
 // LEGADO (direção "Neon Noturno"): onda entre serviços e agendamento. Mantida, sem uso.
@@ -13,8 +12,8 @@ import Rodape from '../../components/landing/Rodape'
 import BotaoWhatsApp from '../../components/landing/BotaoWhatsApp'
 import { useServicos } from '../../hooks/useServicos'
 
-// Página principal (direção "Túnel de Lavagem", ver docs/direcao-criativa.md):
-// túnel (abertura) → passe o dedo → serviços → agendamento → localização.
+// Página principal (direção "Passe o Dedo", ver docs/direcao-criativa.md):
+// passe o dedo (abertura) → serviços → agendamento → localização.
 export default function Landing() {
   const servicos = useServicos()
   const [servicoEscolhido, setServicoEscolhido] = useState(null)
@@ -30,8 +29,7 @@ export default function Landing() {
       <Header />
       <main>
         {/* <HeroSection servicos={servicos} /> */}
-        <TunelSection servicos={servicos} />
-        <PasseODedoSection />
+        <PasseODedoSection servicos={servicos} />
         <ServicosSection servicos={servicos} onAgendar={agendarServico} />
         {/* <OndaDivisoria /> */}
         <AgendamentoSection servicos={servicos} servicoId={servicoId} onSelecionarServico={setServicoEscolhido} />

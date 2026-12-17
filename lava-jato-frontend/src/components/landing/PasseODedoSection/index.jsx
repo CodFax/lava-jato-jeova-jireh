@@ -1,36 +1,36 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import Button from '../../Button'
-import Container from '../../Container'
 import Eyebrow from '../../Eyebrow'
 import { FOTO_CARRO, SIZES_CARRO, srcSetCarro } from '../../../assets/images/carro'
-import { useRevelarAoRolar } from '../../../hooks/useRevelarAoRolar'
+import { MENSAGEM_WHATSAPP_PADRAO } from '../../../constants/negocio'
+import { formatarPreco, nomeCurtoServico } from '../../../utils/formatters'
+import { linkWhatsApp } from '../../../utils/whatsapp'
 import { LIMITE_CONCLUSAO, useLimparComDedo } from './useLimparComDedo'
-import { Section, Head, Palco, DedoGuia, Painel, Medidor, Final } from './styles'
+import { Section, Inner, Head, Palco, DedoGuia, Painel, Medidor, Final, Oferta, Prices, Actions } from './styles'
 
 const fotoSujaParaEstaTela = () => (window.innerWidth <= 720 ? FOTO_CARRO.sujo640 : FOTO_CARRO.sujo)
 
 /**
- * "Passe o dedo": o visitante limpa o carro com o dedo (ou mouse) logo depois do túnel.
- * O gesto é opcional: o botão "Limpar tudo" chega ao mesmo resultado, e o agendamento
- * nunca depende desta brincadeira.
+ * Abertura do site (direção "Passe o Dedo", ver docs/direcao-criativa.md).
+ * O visitante limpa o carro com o dedo (ou mouse). O gesto é opcional: "Limpar tudo" chega
+ * ao mesmo resultado, e os preços e botões de agendar ficam visíveis desde o primeiro instante.
  */
-export default function PasseODedoSection() {
-  const ref = useRef(null)
-  useRevelarAoRolar(ref)
+export default function PasseODedoSection({ servicos }) {
   const [urlFotoSuja] = useState(fotoSujaParaEstaTela)
-  const { canvasRef, progresso, terminou, interagiu, limparTudo, sujarDeNovo } = useLimparComDedo(urlFotoSuja)
-  const { largura, altura, limpo, limpo640 } = FOTO_CARRO
+  const { canvasRef, progresso, terminou, interagiu, pronto, limparTudo, sujarDeNovo } = useLimparComDedo(urlFotoSuja)
+  const { largura, altura, sujo, sujo640, limpo, limpo640 } = FOTO_CARRO
 
   return (
-    <Section ref={ref} id="experimente" aria-labelledby="experimente-titulo">
-      <Container>
-        <Head data-revelar>
-          <Eyebrow>Sua vez</Eyebrow>
-          <h2 id="experimente-titulo">Passe o dedo e lave</h2>
-          <p>Arraste o dedo (ou o mouse) sobre o carro e veja a diferença de uma lavagem.</p>
+    <Section id="inicio" aria-labelledby="inicio-titulo">
+      <Inner>
+        <Head>
+          <Eyebrow>Juiz de Fora · Bairro Democrata</Eyebrow>
+          <h1 id="inicio-titulo">Passe o dedo e lave</h1>
+          <p>Lavagem de carro e de moto. Arraste sobre o carro e veja a diferença; depois, escolha o dia e o horário aqui mesmo.</p>
         </Head>
 
-        <Palco data-revelar $terminou={terminou}>
+        {/* Camadas: carro limpo (fundo) → foto suja até o canvas ficar pronto → canvas que o dedo apaga. */}
+        <Palco $terminou={terminou}>
           <img
             src={limpo}
             srcSet={srcSetCarro(limpo, limpo640)}
@@ -38,17 +38,31 @@ export default function PasseODedoSection() {
             width={largura}
             height={altura}
             alt="Carro preto limpo, depois da lavagem"
-            loading="lazy"
           />
+          {!pronto && (
+            <img
+              src={sujo}
+              srcSet={srcSetCarro(sujo, sujo640)}
+              sizes={SIZES_CARRO}
+              width={largura}
+              height={altura}
+              alt="O mesmo carro coberto de barro, antes da lavagem"
+              fetchpriority="high" // minúsculo: o React 18 não conhece fetchPriority e avisaria no console
+            />
+          )}
           <canvas ref={canvasRef} aria-hidden="true" />
-          {!interagiu && <DedoGuia aria-hidden="true">arraste</DedoGuia>}
+          {pronto && !interagiu && <DedoGuia aria-hidden="true">arraste</DedoGuia>}
         </Palco>
 
         <Painel>
-          <Medidor aria-hidden="true" style={{ '--limpo': Math.min(1, progresso / LIMITE_CONCLUSAO) }}>
-            <span className="trilho"><span className="nivel" /></span>
-            {terminou ? 'Limpo!' : `${Math.round(progresso * 100)}% limpo`}
-          </Medidor>
+          {terminou ? (
+            <Final role="status">Ficou assim? Agende o seu.</Final>
+          ) : (
+            <Medidor aria-hidden="true" style={{ '--limpo': Math.min(1, progresso / LIMITE_CONCLUSAO) }}>
+              <span className="trilho"><span className="nivel" /></span>
+              {`${Math.round(progresso * 100)}% limpo`}
+            </Medidor>
+          )}
           {terminou ? (
             <Button variant="small" onClick={sujarDeNovo}>Sujar de novo</Button>
           ) : (
@@ -56,13 +70,22 @@ export default function PasseODedoSection() {
           )}
         </Painel>
 
-        {terminou && (
-          <Final role="status">
-            <p>Ficou assim? Agende o seu.</p>
-            <Button href="#agendar">Agendar lavagem</Button>
-          </Final>
-        )}
-      </Container>
+        <Oferta>
+          <Prices aria-label="Preços">
+            {servicos.map((s) => (
+              <li key={s.id}>
+                {nomeCurtoServico(s)} <b>{formatarPreco(s.price_cents)}</b>
+              </li>
+            ))}
+          </Prices>
+          <Actions $destaque={terminou}>
+            <Button className="agendar" href="#agendar">Agendar serviço</Button>
+            <Button variant="ghost" href={linkWhatsApp(MENSAGEM_WHATSAPP_PADRAO)} external>
+              Chamar no WhatsApp
+            </Button>
+          </Actions>
+        </Oferta>
+      </Inner>
     </Section>
   )
 }

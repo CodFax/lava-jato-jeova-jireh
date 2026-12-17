@@ -24,7 +24,7 @@ export const Footer = styled.footer`
   background: ${({ theme }) => theme.colors.bg};
   b { color: ${({ theme }) => theme.colors.text}; }
 
-  /* linha de neon no topo, como o piso do túnel */
+  /* linha de neon no topo, como o chão do carro da abertura */
   &::before {
     content: '';
     position: absolute;

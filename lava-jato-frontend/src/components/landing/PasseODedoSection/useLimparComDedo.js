@@ -14,6 +14,8 @@ export function useLimparComDedo(urlFotoSuja) {
   const canvasRef = useRef(null)
   const [progresso, setProgresso] = useState(0)
   const [interagiu, setInteragiu] = useState(false)
+  // true quando a sujeira já está desenhada no canvas (até lá, a página mostra a foto suja comum)
+  const [pronto, setPronto] = useState(false)
   const [rodada, setRodada] = useState(0) // muda para redesenhar a sujeira ("sujar de novo")
 
   useEffect(() => {
@@ -92,6 +94,7 @@ export function useLimparComDedo(urlFotoSuja) {
         ctx.globalCompositeOperation = 'source-over'
         ctx.drawImage(foto, 0, 0)
         pixelsSujosNoInicio = contarPixelsSujos()
+        setPronto(true)
       })
       .catch(() => {
         // Sem a foto suja, o canvas fica vazio e o carro limpo embaixo continua visível.
@@ -127,6 +130,7 @@ export function useLimparComDedo(urlFotoSuja) {
     progresso,
     terminou: progresso >= LIMITE_CONCLUSAO,
     interagiu,
+    pronto,
     limparTudo,
     sujarDeNovo,
   }

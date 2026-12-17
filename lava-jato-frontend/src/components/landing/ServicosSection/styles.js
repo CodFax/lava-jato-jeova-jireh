@@ -59,7 +59,7 @@ export const Card = styled.article`
   border: 1px solid ${({ theme }) => theme.colors.line};
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ${({ theme }) => theme.motion.easeOut};
 
-  /* faixa de luz que atravessa a ficha no hover (mesma ideia do arco do túnel) */
+  /* faixa de luz que atravessa a ficha no hover */
   &::before {
     content: '';
     position: absolute;
@@ -81,7 +81,7 @@ export const Card = styled.article`
   @media (prefers-reduced-motion: reduce) { &:hover { transform: none; } }
 `
 
-// Área do desenho, com o "chão" de neon embaixo, como o carro do túnel.
+// Área do desenho, com o "chão" de neon embaixo, como o carro da abertura.
 export const Midia = styled.div`
   position: relative;
   display: grid;
