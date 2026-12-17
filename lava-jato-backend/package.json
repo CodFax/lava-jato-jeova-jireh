@@ -8,6 +8,7 @@
     "dev": "node --watch src/server.js",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:backup": "node scripts/exportarBanco.js",
     "test": "node --test \"tests/**/*.test.js\"",
     "lint": "eslint .",
     "deploy": "wrangler deploy"

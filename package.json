@@ -18,6 +18,7 @@
     "lint": "npm run lint --workspaces",
     "db:migrate:local": "npm run db:migrate:local -w lava-jato-backend",
     "db:migrate:remote": "npm run db:migrate:remote -w lava-jato-backend",
+    "db:backup": "npm run db:backup -w lava-jato-backend",
     "deploy": "npm run build && npm run deploy -w lava-jato-backend"
   },
   "devDependencies": {
