@@ -1,8 +1,20 @@
-import styled, { css } from 'styled-components'
+// antes (Neon Noturno): import styled, { css } from 'styled-components'
+import styled, { css, keyframes } from 'styled-components'
 
+// Convenção: quando um estilo muda de direção visual, a versão anterior fica comentada
+// logo acima com "antes (Neon Noturno)". Ver CLAUDE.md → "Código legado".
+
+// antes (Neon Noturno):
+// export const Section = styled.section`
+//   background: ${({ theme }) => theme.colors.surface};
+//   padding: 1rem 0 clamp(4rem, 10vw, 7rem);
+// `
 export const Section = styled.section`
-  background: ${({ theme }) => theme.colors.surface};
-  padding: 1rem 0 clamp(4rem, 10vw, 7rem);
+  background:
+    radial-gradient(50% 40% at 50% 0%, rgba(57, 255, 136, 0.07), transparent 70%),
+    ${({ theme }) => theme.colors.surface};
+  padding: clamp(4rem, 10vw, 7rem) 0;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
 `
 
 export const Head = styled.div`
@@ -13,13 +25,81 @@ export const Head = styled.div`
   p { color: ${({ theme }) => theme.colors.muted}; max-width: 52ch; }
 `
 
+// antes (Neon Noturno):
+// export const Panel = styled.div`
+//   display: grid;
+//   gap: 2rem;
+//   padding: clamp(1.2rem, 3vw, 2.2rem);
+//   border-radius: 24px;
+//   background: ${({ theme }) => theme.colors.bg};
+//   border: 1px solid ${({ theme }) => theme.colors.line};
+// `
+// "Painel de controle" do túnel: quadriculado fino de fundo e borda com brilho verde no topo.
 export const Panel = styled.div`
+  position: relative;
   display: grid;
   gap: 2rem;
   padding: clamp(1.2rem, 3vw, 2.2rem);
   border-radius: 24px;
-  background: ${({ theme }) => theme.colors.bg};
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 28px 100%,
+    ${({ theme }) => theme.colors.bg};
   border: 1px solid ${({ theme }) => theme.colors.line};
+  box-shadow: 0 30px 80px -40px rgba(57, 255, 136, 0.25);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, ${({ theme }) => theme.colors.green}, transparent);
+    box-shadow: 0 0 14px ${({ theme }) => theme.colors.green};
+  }
+`
+
+// Barra de etapas no topo do formulário (ver Progresso.jsx).
+export const Etapas = styled.ol`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.colors.muted};
+    transition: color ${({ theme }) => theme.motion.medio};
+  }
+  .trilho {
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .trilho::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: ${({ theme }) => theme.colors.green};
+    box-shadow: 0 0 10px ${({ theme }) => theme.colors.green};
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform ${({ theme }) => theme.motion.medio} ${({ theme }) => theme.motion.easeOut};
+  }
+  li[data-feita='true'] { color: ${({ theme }) => theme.colors.text}; }
+  li[data-feita='true'] .trilho::after { transform: scaleX(1); }
+  li[aria-current='step'] { color: ${({ theme }) => theme.colors.green}; }
+  li[aria-current='step'] .trilho::after { transform: scaleX(0.35); }
 `
 
 export const Step = styled.fieldset`
@@ -90,6 +170,16 @@ export const DayStrip = styled.div`
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: ${({ theme }) => theme.colors.blue} transparent;
+  /* esmaece a borda direita: sinal de que há mais dias para o lado */
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+`
+
+export const DicaDeslizar = styled.p`
+  margin-top: -0.4rem;
+  font-size: 0.85rem;
+  color: ${({ theme }) => theme.colors.muted};
+  @media (min-width: ${({ theme }) => theme.breakpoints.desktop}) { display: none; }
 `
 
 export const DayOption = styled.button`
@@ -99,7 +189,8 @@ export const DayOption = styled.button`
   min-width: 84px;
   padding: 0.6rem 0.5rem;
   text-align: center;
-  text-transform: capitalize;
+  /* antes: text-transform: capitalize; (virava "Sex, 18 De Dez.") */
+  &::first-letter { text-transform: uppercase; }
   line-height: 1.25;
   &:disabled { opacity: 0.35; text-decoration: line-through; }
   small { font-size: 0.78rem; text-transform: none; }
@@ -192,6 +283,27 @@ export const Done = styled.div`
   gap: 1.2rem;
   justify-items: start;
   h3 { font-size: clamp(2rem, 5vw, 3rem); color: ${({ theme }) => theme.colors.green}; }
+`
+
+const desenharTraco = keyframes`
+  to { stroke-dashoffset: 0; }
+`
+
+// Check em neon "desenhado" quando o horário é reservado.
+export const CheckAnimado = styled.svg`
+  width: 72px;
+  height: 72px;
+  color: ${({ theme }) => theme.colors.green};
+  filter: drop-shadow(0 0 12px rgba(57, 255, 136, 0.6));
+  circle, path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: ${desenharTraco} 0.7s ${({ theme }) => theme.motion.easeOut} forwards;
+  }
+  path { animation-delay: 0.45s; }
+  @media (prefers-reduced-motion: reduce) {
+    circle, path { stroke-dashoffset: 0; animation: none; }
+  }
 `
 
 export const Summary = styled.dl`

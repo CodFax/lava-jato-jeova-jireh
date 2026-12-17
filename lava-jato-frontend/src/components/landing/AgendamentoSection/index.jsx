@@ -1,15 +1,19 @@
-import { useMemo, useState } from 'react'
+// antes (Neon Noturno): import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import Button from '../../Button'
 import Container from '../../Container'
 import Eyebrow from '../../Eyebrow'
 import { useDisponibilidade } from '../../../hooks/useDisponibilidade'
+import { useRevelarAoRolar } from '../../../hooks/useRevelarAoRolar'
 import { criarAgendamento } from '../../../services/agendamentoService'
 import { POLICY_VERSION } from '../../../constants/negocio'
 import { formatarDiaCurto, formatarDiaLongo, formatarPreco, mascararTelefone, apenasDigitos } from '../../../utils/formatters'
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import Confirmacao from './Confirmacao'
+import Progresso from './Progresso'
+// antes (Neon Noturno): sem DicaDeslizar
 import {
-  Section, Head, Panel, Step, Choices, ServiceOption, DayStrip, DayOption, TimeGrid, TimeOption,
+  Section, Head, Panel, Step, Choices, ServiceOption, DayStrip, DayOption, DicaDeslizar, TimeGrid, TimeOption,
   Fields, Field, Honeypot, Consent, Message, Actions,
 } from './styles'
 
@@ -20,6 +24,8 @@ const FORM_VAZIO = { date: null, time: null, name: '', phone: '', consent: false
  * O servidor é quem garante a vaga; se outra pessoa reservar antes (409), a lista recarrega.
  */
 export default function AgendamentoSection({ servicos, servicoId, onSelecionarServico }) {
+  const ref = useRef(null)
+  useRevelarAoRolar(ref)
   const { dias, carregado, erro: erroAoCarregar, recarregar } = useDisponibilidade()
   const [form, setForm] = useState(FORM_VAZIO)
   const [enviando, setEnviando] = useState(false)
@@ -73,9 +79,11 @@ export default function AgendamentoSection({ servicos, servicoId, onSelecionarSe
   }
 
   return (
-    <Section id="agendar" aria-labelledby="agendar-titulo">
+    // antes (Neon Noturno): <Section id="agendar" aria-labelledby="agendar-titulo">
+    <Section ref={ref} id="agendar" aria-labelledby="agendar-titulo">
       <Container>
-        <Head>
+        {/* antes (Neon Noturno): <Head> */}
+        <Head data-revelar>
           <Eyebrow>Agendamento</Eyebrow>
           <h2 id="agendar-titulo">Reserve seu horário</h2>
           <p>Veja o que está livre e confirme na hora. O horário reservado fica bloqueado para os outros clientes.</p>
@@ -85,6 +93,8 @@ export default function AgendamentoSection({ servicos, servicoId, onSelecionarSe
           <Confirmacao agendamento={confirmado} onNovo={novoAgendamento} />
         ) : (
           <Panel as="form" onSubmit={enviar} noValidate>
+            <Progresso concluidas={[Boolean(servicoId), Boolean(form.date), Boolean(horario), Boolean(prontoParaEnviar)]} />
+
             <Step>
               <legend><span>1</span>Serviço</legend>
               <Choices>
@@ -118,6 +128,7 @@ export default function AgendamentoSection({ servicos, servicoId, onSelecionarSe
                   )
                 })}
               </DayStrip>
+              {dias.length > 0 && <DicaDeslizar aria-hidden="true">Deslize para ver mais dias →</DicaDeslizar>}
             </Step>
 
             {diaEscolhido && (

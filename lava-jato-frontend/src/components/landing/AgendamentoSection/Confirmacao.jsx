@@ -3,7 +3,8 @@ import { NEGOCIO } from '../../../constants/negocio'
 import { formatarDiaLongo, formatarPreco } from '../../../utils/formatters'
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import { linkArquivoAgenda } from '../../../utils/arquivoAgenda'
-import { Panel, Done, Summary, Actions } from './styles'
+// antes (Neon Noturno): import { Panel, Done, Summary, Actions } from './styles'
+import { Panel, Done, CheckAnimado, Summary, Actions } from './styles'
 
 // Tela exibida depois que o horário foi reservado.
 export default function Confirmacao({ agendamento, onNovo }) {
@@ -13,6 +14,10 @@ export default function Confirmacao({ agendamento, onNovo }) {
   return (
     <Panel>
       <Done role="status">
+        <CheckAnimado viewBox="0 0 72 72" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle pathLength="1" cx="36" cy="36" r="32" />
+          <path pathLength="1" d="M22 37l10 10 19-21" />
+        </CheckAnimado>
         <h3>Horário reservado!</h3>
         <Summary>
           <dt>Serviço</dt>
