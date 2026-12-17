@@ -1,0 +1,70 @@
+# Colocar no ar (Cloudflare Workers + D1)
+
+Todos os comandos a partir de `lava-jato-backend/`, salvo quando indicado. Custo: plano gratuito.
+
+## 1. Conta e banco
+
+```bash
+npx wrangler login
+npx wrangler d1 create lava-jato-jeova-jireh
+```
+
+Copie o `database_id` mostrado para `wrangler.toml` (no lugar de `00000000-...`). Depois, na raiz:
+
+```bash
+npm run db:migrate:remote
+```
+
+## 2. Login do painel (Google OAuth)
+
+No Google Cloud Console:
+
+1. Crie um projeto e configure a **tela de consentimento OAuth** (tipo Externo, só os escopos `openid` e `email`).
+2. Em **Credenciais**, crie um **ID do cliente OAuth** do tipo "Aplicativo da Web".
+3. **URIs de redirecionamento autorizados**: `https://SEU-DOMINIO/api/auth/callback` (e `http://localhost:5173/api/auth/callback` para desenvolvimento).
+
+## 3. Segredos
+
+```bash
+npx wrangler secret put GOOGLE_OAUTH_CLIENT_ID
+npx wrangler secret put GOOGLE_OAUTH_CLIENT_SECRET
+npx wrangler secret put ADMIN_EMAILS        # e-mail(s) Google do dono, separados por vírgula
+npx wrangler secret put SESSION_SECRET      # texto aleatório longo, diferente do de desenvolvimento
+```
+
+## 4. Opcional: espelhar na Google Agenda do dono
+
+1. No mesmo projeto do Google Cloud, ative a **Google Calendar API**.
+2. Crie uma **conta de serviço** e gere uma chave JSON.
+3. Na Google Agenda do dono, compartilhe a agenda com o e-mail da conta de serviço, com permissão **"Fazer alterações nos eventos"**.
+4. Cadastre:
+
+```bash
+npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON   # o JSON inteiro, em uma linha
+npx wrangler secret put GOOGLE_CALENDAR_ID            # normalmente o e-mail do dono
+```
+
+## 5. Opcional: aviso por e-mail ao dono (Resend)
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put OWNER_EMAIL
+npx wrangler secret put MAIL_FROM    # remetente de um domínio verificado no Resend
+```
+
+## 6. Publicar
+
+Na raiz:
+
+```bash
+npm run lint && npm test && npm run deploy
+```
+
+Para usar um domínio próprio: painel da Cloudflare → Workers → `lava-jato-jeova-jireh` → Domínios e rotas.
+
+## 7. Conferir depois de publicar
+
+- Fazer um agendamento de teste, ver o horário bloqueado e cancelar pelo painel.
+- Entrar no painel com o e-mail do dono e tentar com outro e-mail (deve ser recusado).
+- Ver os cabeçalhos de segurança (`curl -I https://SEU-DOMINIO/`).
+- Confirmar o backup do D1 (Time Travel) e as pendências de [seguranca/SECURITY-RULES.md](seguranca/SECURITY-RULES.md).
