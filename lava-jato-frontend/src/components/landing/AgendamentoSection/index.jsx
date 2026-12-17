@@ -1,4 +1,3 @@
-// antes (Neon Noturno): import { useMemo, useState } from 'react'
 import { useMemo, useRef, useState } from 'react'
 import Button from '../../Button'
 import Container from '../../Container'
@@ -11,7 +10,6 @@ import { formatarDiaCurto, formatarDiaLongo, formatarPreco, mascararTelefone, ap
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import Confirmacao from './Confirmacao'
 import Progresso from './Progresso'
-// antes (Neon Noturno): sem DicaDeslizar
 import {
   Section, Head, Panel, Step, Choices, ServiceOption, DayStrip, DayOption, DicaDeslizar, TimeGrid, TimeOption,
   Fields, Field, Honeypot, Consent, Message, Actions,
@@ -79,10 +77,8 @@ export default function AgendamentoSection({ servicos, servicoId, onSelecionarSe
   }
 
   return (
-    // antes (Neon Noturno): <Section id="agendar" aria-labelledby="agendar-titulo">
     <Section ref={ref} id="agendar" aria-labelledby="agendar-titulo">
       <Container>
-        {/* antes (Neon Noturno): <Head> */}
         <Head data-revelar>
           <Eyebrow>Agendamento</Eyebrow>
           <h2 id="agendar-titulo">Reserve seu horário</h2>

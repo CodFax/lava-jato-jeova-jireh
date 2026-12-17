@@ -3,15 +3,12 @@ import { useSecaoVisivel } from '../../../hooks/useSecaoVisivel'
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import { Fab } from './styles'
 
-// antes (Neon Noturno): "Botão flutuante, sempre visível no canto da tela."
 // Botão flutuante no canto da tela. Some na seção "Onde estamos", que já tem botão de
 // WhatsApp, para não cobrir o endereço no celular.
 export default function BotaoWhatsApp() {
   const oculto = useSecaoVisivel('onde')
 
   return (
-    // antes (Neon Noturno):
-    // <Fab href={linkWhatsApp(MENSAGEM_WHATSAPP_PADRAO)} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
     <Fab
       href={linkWhatsApp(MENSAGEM_WHATSAPP_PADRAO)}
       target="_blank"

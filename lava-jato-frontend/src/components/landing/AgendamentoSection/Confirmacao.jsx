@@ -3,7 +3,6 @@ import { NEGOCIO } from '../../../constants/negocio'
 import { formatarDiaLongo, formatarPreco } from '../../../utils/formatters'
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import { linkArquivoAgenda } from '../../../utils/arquivoAgenda'
-// antes (Neon Noturno): import { Panel, Done, Summary, Actions } from './styles'
 import { Panel, Done, CheckAnimado, Summary, Actions } from './styles'
 
 // Tela exibida depois que o horário foi reservado.

@@ -1,5 +1,18 @@
 import styled, { css } from 'styled-components'
 
+// Base das variantes compactas (botões de apoio e do painel).
+const compacto = css`
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  background: transparent;
+`
+
 const variantes = {
   primary: css`
     background: ${({ theme }) => theme.colors.green};
@@ -19,29 +32,13 @@ const variantes = {
     }
   `,
   small: css`
-    min-height: 40px;
-    padding: 0 1rem;
-    border-radius: 10px;
-    font-family: ${({ theme }) => theme.fonts.body};
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
-    background: transparent;
+    ${compacto}
     color: ${({ theme }) => theme.colors.text};
     border-color: ${({ theme }) => theme.colors.line};
     &:hover:not(:disabled) { border-color: ${({ theme }) => theme.colors.blue}; transform: none; }
   `,
   danger: css`
-    min-height: 40px;
-    padding: 0 1rem;
-    border-radius: 10px;
-    font-family: ${({ theme }) => theme.fonts.body};
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
-    background: transparent;
+    ${compacto}
     color: ${({ theme }) => theme.colors.danger};
     border-color: rgba(255, 107, 107, 0.6);
     &:hover:not(:disabled) { border-color: ${({ theme }) => theme.colors.danger}; transform: none; }

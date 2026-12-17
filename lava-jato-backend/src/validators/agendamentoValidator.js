@@ -2,7 +2,7 @@ import { AppError } from '../utils/AppError.js'
 import { isDate, isTime } from '../utils/time.js'
 import { POLICY_VERSION } from '../constants/politica.js'
 
-export function normalizarTelefone(value) {
+function normalizarTelefone(value) {
   return String(value || '').replace(/\D/g, '')
 }
 

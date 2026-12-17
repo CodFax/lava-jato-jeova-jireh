@@ -1,6 +1,6 @@
 // Cliente HTTP único do front. A API fica no mesmo domínio (/api), então não há
 // URL nem chave nenhuma aqui. O cookie de sessão do painel vai automaticamente.
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(status, message) {
     super(message)
     this.status = status

@@ -1,13 +1,5 @@
 import styled from 'styled-components'
 
-// Convenção: quando um estilo muda de direção visual, a versão anterior fica comentada
-// logo acima com "antes (Neon Noturno)". Ver CLAUDE.md → "Código legado".
-
-// antes (Neon Noturno):
-// export const Section = styled.section`
-//   padding: clamp(4rem, 10vw, 7rem) 0 clamp(5rem, 11vw, 8rem);
-//   background: ${({ theme }) => theme.colors.bg};
-// `
 export const Section = styled.section`
   position: relative;
   padding: clamp(4rem, 10vw, 7rem) 0 clamp(5rem, 11vw, 8rem);
@@ -29,24 +21,6 @@ export const Grid = styled.div`
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 `
 
-// antes (Neon Noturno):
-// export const Card = styled.article`
-//   display: grid;
-//   gap: 1rem;
-//   padding: 1.8rem;
-//   border-radius: 22px;
-//   background: linear-gradient(160deg, ${({ theme }) => theme.colors.surfaceAlt}, ${({ theme }) => theme.colors.surface});
-//   border: 1px solid ${({ theme }) => theme.colors.line};
-//   transition: border-color 0.25s ease, box-shadow 0.25s ease;
-//
-//   &:hover {
-//     border-color: rgba(57, 255, 136, 0.55);
-//     box-shadow: 0 0 40px -12px rgba(57, 255, 136, 0.4);
-//   }
-//   svg { width: 92px; height: 52px; color: ${({ theme }) => theme.colors.green}; }
-//   h3 { font-size: 1.9rem; }
-//   p { color: ${({ theme }) => theme.colors.muted}; }
-// `
 // Ficha do serviço: desenho em neon que se "desenha" ao aparecer, preço grande e botão.
 export const Card = styled.article`
   position: relative;

@@ -1,18 +1,14 @@
 import { useState } from 'react'
 import Header from '../../components/landing/Header'
-// LEGADO (direção "Neon Noturno"): abertura antiga, trocada pelo PasseODedoSection. Mantida, sem uso.
-// import HeroSection from '../../components/landing/HeroSection'
 import PasseODedoSection from '../../components/landing/PasseODedoSection'
 import ServicosSection from '../../components/landing/ServicosSection'
-// LEGADO (direção "Neon Noturno"): onda entre serviços e agendamento. Mantida, sem uso.
-// import OndaDivisoria from '../../components/landing/OndaDivisoria'
 import AgendamentoSection from '../../components/landing/AgendamentoSection'
 import LocalizacaoSection from '../../components/landing/LocalizacaoSection'
 import Rodape from '../../components/landing/Rodape'
 import BotaoWhatsApp from '../../components/landing/BotaoWhatsApp'
 import { useServicos } from '../../hooks/useServicos'
 
-// Página principal (direção "Passe o Dedo", ver docs/direcao-criativa.md):
+// Página principal (ver docs/direcao-criativa.md):
 // passe o dedo (abertura) → serviços → agendamento → localização.
 export default function Landing() {
   const servicos = useServicos()
@@ -28,10 +24,8 @@ export default function Landing() {
     <>
       <Header />
       <main>
-        {/* <HeroSection servicos={servicos} /> */}
         <PasseODedoSection servicos={servicos} />
         <ServicosSection servicos={servicos} onAgendar={agendarServico} />
-        {/* <OndaDivisoria /> */}
         <AgendamentoSection servicos={servicos} servicoId={servicoId} onSelecionarServico={setServicoEscolhido} />
         <LocalizacaoSection />
       </main>

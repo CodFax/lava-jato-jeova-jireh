@@ -1,14 +1,5 @@
-// antes (Neon Noturno): import styled, { css } from 'styled-components'
 import styled, { css, keyframes } from 'styled-components'
 
-// Convenção: quando um estilo muda de direção visual, a versão anterior fica comentada
-// logo acima com "antes (Neon Noturno)". Ver CLAUDE.md → "Código legado".
-
-// antes (Neon Noturno):
-// export const Section = styled.section`
-//   background: ${({ theme }) => theme.colors.surface};
-//   padding: 1rem 0 clamp(4rem, 10vw, 7rem);
-// `
 export const Section = styled.section`
   background:
     radial-gradient(50% 40% at 50% 0%, rgba(57, 255, 136, 0.07), transparent 70%),
@@ -25,15 +16,6 @@ export const Head = styled.div`
   p { color: ${({ theme }) => theme.colors.muted}; max-width: 52ch; }
 `
 
-// antes (Neon Noturno):
-// export const Panel = styled.div`
-//   display: grid;
-//   gap: 2rem;
-//   padding: clamp(1.2rem, 3vw, 2.2rem);
-//   border-radius: 24px;
-//   background: ${({ theme }) => theme.colors.bg};
-//   border: 1px solid ${({ theme }) => theme.colors.line};
-// `
 // Painel do agendamento: quadriculado fino de fundo e borda com brilho verde no topo.
 export const Panel = styled.div`
   position: relative;
@@ -189,7 +171,6 @@ export const DayOption = styled.button`
   min-width: 84px;
   padding: 0.6rem 0.5rem;
   text-align: center;
-  /* antes: text-transform: capitalize; (virava "Sex, 18 De Dez.") */
   &::first-letter { text-transform: uppercase; }
   line-height: 1.25;
   &:disabled { opacity: 0.35; text-decoration: line-through; }

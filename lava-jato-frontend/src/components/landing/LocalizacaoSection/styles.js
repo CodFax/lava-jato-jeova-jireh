@@ -1,26 +1,11 @@
 import styled, { keyframes } from 'styled-components'
 
-// Convenção: quando um estilo muda de direção visual, a versão anterior fica comentada
-// logo acima com "antes (Neon Noturno)". Ver CLAUDE.md → "Código legado".
-
-// antes (Neon Noturno):
-// export const Section = styled.section`
-//   padding: clamp(4rem, 10vw, 7rem) 0;
-//   background: ${({ theme }) => theme.colors.bg};
-// `
 export const Section = styled.section`
   padding: clamp(4rem, 10vw, 7rem) 0;
   background: ${({ theme }) => theme.colors.bg};
   border-top: 1px solid ${({ theme }) => theme.colors.line};
 `
 
-// antes (Neon Noturno):
-// export const Grid = styled.div`
-//   display: grid;
-//   gap: 2rem;
-//   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-//   align-items: end;
-// `
 export const Grid = styled.div`
   display: grid;
   gap: 2.5rem;

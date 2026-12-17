@@ -13,11 +13,9 @@ export default function LocalizacaoSection() {
   useRevelarAoRolar(ref)
 
   return (
-    // antes (Neon Noturno): <Section id="onde" aria-labelledby="onde-titulo">
     <Section ref={ref} id="onde" aria-labelledby="onde-titulo">
       <Container>
         <Grid>
-          {/* antes (Neon Noturno): <Block> (os botões ficavam na 2ª coluna, fora do bloco) */}
           <Block data-revelar>
             <Eyebrow>Onde estamos</Eyebrow>
             <h2 id="onde-titulo">Venha até a gente</h2>
@@ -38,15 +36,6 @@ export default function LocalizacaoSection() {
           <div data-revelar>
             <MapaIlustrado />
           </div>
-          {/* antes (Neon Noturno):
-          <Actions>
-            <Button href={MAPS_URL} external>Abrir no Google Maps</Button>
-            <Button variant="ghost" href={linkWhatsApp(MENSAGEM_WHATSAPP_PADRAO)} external>WhatsApp</Button>
-            {NEGOCIO.instagramUrl && (
-              <Button variant="ghost" href={NEGOCIO.instagramUrl} external>Instagram</Button>
-            )}
-          </Actions>
-          */}
         </Grid>
       </Container>
     </Section>

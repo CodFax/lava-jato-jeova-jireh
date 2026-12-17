@@ -8,7 +8,7 @@ import { assinar } from './sessaoService.js'
 const ISSUERS = ['https://accounts.google.com', 'accounts.google.com']
 const FLUXO_VALIDADE_SEGUNDOS = 600
 
-export const callbackUrl = (origin) => `${origin}/api/auth/callback`
+const callbackUrl = (origin) => `${origin}/api/auth/callback`
 
 export async function iniciarLogin(env, origin) {
   const { clientId } = getOAuthConfig(env)

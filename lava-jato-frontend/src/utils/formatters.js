@@ -21,7 +21,7 @@ export function formatarDiaLongo(date) {
 export const nomeCurtoServico = (servico) =>
   servico.name.replace(/^Lavagem de /i, '').replace(/^./, (c) => c.toUpperCase())
 
-export const formatarDataBR =(date) => date.split('-').reverse().join('/')
+export const formatarDataBR = (date) => date.split('-').reverse().join('/')
 
 export function mascararTelefone(valor) {
   const d = valor.replace(/\D/g, '').slice(0, 11)

@@ -1,19 +1,6 @@
 import styled from 'styled-components'
 import Container from '../../Container'
 
-// Convenção: quando um estilo muda de direção visual, a versão anterior fica comentada
-// logo acima com "antes (Neon Noturno)". Ver CLAUDE.md → "Código legado".
-
-// antes (Neon Noturno):
-// export const Footer = styled.footer`
-//   padding: 2.2rem 0 7rem;
-//   border-top: 1px solid ${({ theme }) => theme.colors.line};
-//   color: ${({ theme }) => theme.colors.muted};
-//   font-size: 0.95rem;
-//   line-height: 1.7;
-//   background: ${({ theme }) => theme.colors.bg};
-//   b { color: ${({ theme }) => theme.colors.text}; }
-// `
 export const Footer = styled.footer`
   position: relative;
   padding: 0 0 7rem;

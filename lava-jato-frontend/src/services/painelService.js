@@ -23,4 +23,4 @@ export const removerBloqueio = (id) => apiRequest(`/painel/bloqueios/${encodeURI
 export const consultarTitular = (phone) => apiRequest('/painel/titulares/consulta', { method: 'POST', body: { phone } })
 export const corrigirTitular = ({ phone, name, newPhone }) =>
   apiRequest('/painel/titulares/correcao', { method: 'POST', body: { phone, name, newPhone } })
-export const apagarTitular =(phone) => apiRequest('/painel/titulares/exclusao', { method: 'POST', body: { phone } })
+export const apagarTitular = (phone) => apiRequest('/painel/titulares/exclusao', { method: 'POST', body: { phone } })

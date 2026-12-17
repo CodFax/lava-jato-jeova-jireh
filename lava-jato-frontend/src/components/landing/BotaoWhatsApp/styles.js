@@ -13,7 +13,6 @@ export const Fab = styled.a`
   background: ${({ theme }) => theme.colors.whatsapp};
   color: #052e16;
   box-shadow: 0 10px 30px -6px rgba(37, 211, 102, 0.7);
-  /* antes (Neon Noturno): transition: transform 0.15s ease; */
   transition: transform 0.15s ease, opacity 0.3s ease;
   &:hover { transform: scale(1.06); }
 
