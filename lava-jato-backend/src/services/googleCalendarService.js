@@ -70,6 +70,25 @@ export async function criarEvento(env, booking, servico) {
   if (!res.ok && res.status !== 409) throw new Error(`Calendar insert HTTP ${res.status}`)
 }
 
+// Atualiza nome e WhatsApp de um evento já criado (correção de dados do titular).
+export async function atualizarDadosDoCliente(env, booking) {
+  const config = getCalendarConfig(env)
+  if (!config) return
+
+  const res = await fetch(`${urlEventos(config.calendarId)}/${encodeURIComponent(booking.id)}`, {
+    method: 'PATCH',
+    headers: {
+      authorization: `Bearer ${await obterAccessToken(config.serviceAccountJson)}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      summary: `${booking.service_name} — ${booking.name}`,
+      description: `Cliente: ${booking.name}\nWhatsApp: ${booking.phone}\nAgendado pelo site.`,
+    }),
+  })
+  if (!res.ok && res.status !== 404 && res.status !== 410) throw new Error(`Calendar patch HTTP ${res.status}`)
+}
+
 export async function removerEvento(env, id) {
   const config = getCalendarConfig(env)
   if (!config) return

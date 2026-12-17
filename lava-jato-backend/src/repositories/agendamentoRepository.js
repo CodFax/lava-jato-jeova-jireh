@@ -73,6 +73,15 @@ export async function listarPorTelefone(db, phone) {
   return results
 }
 
+// Corrige nome e/ou WhatsApp de todos os registros de um titular. name null mantém o atual.
+export async function corrigirPorTelefone(db, phone, { name, newPhone }) {
+  const result = await db
+    .prepare('UPDATE bookings SET name = COALESCE(?, name), phone = ? WHERE phone = ?')
+    .bind(name, newPhone, phone)
+    .run()
+  return result.meta.changes
+}
+
 export async function apagarPorTelefone(db, phone) {
   const { results } = await db.prepare('SELECT id FROM bookings WHERE phone = ?').bind(phone).all()
   await db.prepare('DELETE FROM bookings WHERE phone = ?').bind(phone).run()

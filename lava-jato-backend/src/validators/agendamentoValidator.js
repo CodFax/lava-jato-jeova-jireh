@@ -12,13 +12,17 @@ export function validarTelefone(value) {
   return phone
 }
 
+export function validarNome(value) {
+  const name = String(value || '').trim().replace(/\s+/g, ' ')
+  if (name.length < 2 || name.length > 60) throw new AppError(400, 'Informe um nome entre 2 e 60 letras.')
+  return name
+}
+
 // Valida e normaliza o corpo de POST /api/agendamentos.
 export function validarNovoAgendamento(body) {
   if (!body || typeof body !== 'object') throw new AppError(400, 'Requisição inválida.')
 
-  const name = String(body.name || '').trim().replace(/\s+/g, ' ')
-  if (name.length < 2 || name.length > 60) throw new AppError(400, 'Informe seu nome.')
-
+  const name = validarNome(body.name)
   const phone = validarTelefone(body.phone)
 
   if (!isDate(body.date) || !isTime(body.time)) throw new AppError(400, 'Data ou horário inválido.')

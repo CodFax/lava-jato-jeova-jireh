@@ -25,6 +25,7 @@ painelRoutes.post('/bloqueios', bloqueioController.criar)
 painelRoutes.delete('/bloqueios/:id', bloqueioController.remover)
 
 painelRoutes.post('/titulares/consulta', titularController.consultar)
+painelRoutes.post('/titulares/correcao', titularController.corrigir)
 painelRoutes.post('/titulares/exclusao', titularController.apagar)
 
 export default painelRoutes
