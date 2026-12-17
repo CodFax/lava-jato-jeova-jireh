@@ -47,7 +47,7 @@ CREATE TABLE bookings (
 CREATE UNIQUE INDEX uq_booking_slot ON bookings(date, time, slot_no) WHERE status = 'confirmed';
 CREATE INDEX idx_bookings_date ON bookings(date);
 
--- Valores PROVISÓRIOS: o dono ajusta tudo no painel /admin.
+-- Valores PROVISÓRIOS: o dono ajusta tudo no painel (/painel).
 INSERT INTO settings (key, value) VALUES
   ('slot_minutes', '60'),
   ('capacity', '2'),
