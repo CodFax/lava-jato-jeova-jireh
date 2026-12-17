@@ -1,0 +1,27 @@
+# Dependências e builds
+node_modules/
+dist/
+
+# Estado local do Wrangler (banco D1 de desenvolvimento)
+.wrangler/
+
+# Segredos: NUNCA versionar. Use .dev.vars.example como modelo.
+.dev.vars
+.env
+.env.*
+
+# Configuração local do Claude Code e do editor
+.claude/
+.vscode/
+.idea/
+
+# Material interno do cliente (o repositório é público)
+docs/briefing/*
+docs/referencias/*
+!docs/briefing/.gitkeep
+!docs/referencias/.gitkeep
+
+# Sistema e logs
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+{
+  "name": "lava-jato-jeova-jireh",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site com agendamento online e painel do Lava Jato Jeová Jireh (Juiz de Fora-MG).",
+  "type": "module",
+  "workspaces": [
+    "lava-jato-frontend",
+    "lava-jato-backend"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "concurrently -n back,front -c green,blue \"npm run dev -w lava-jato-backend\" \"npm run dev -w lava-jato-frontend\"",
+    "build": "npm run build -w lava-jato-frontend",
+    "test": "npm test -w lava-jato-backend",
+    "lint": "npm run lint --workspaces",
+    "db:migrate:local": "npm run db:migrate:local -w lava-jato-backend",
+    "db:migrate:remote": "npm run db:migrate:remote -w lava-jato-backend",
+    "deploy": "npm run build && npm run deploy -w lava-jato-backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
