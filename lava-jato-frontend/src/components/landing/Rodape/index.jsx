@@ -13,7 +13,7 @@ export default function Rodape() {
         <div>
           <b>{NEGOCIO.nome}</b>
           <br />
-          CNPJ/CPF: {NEGOCIO.documento || '(a informar)'}
+          {NEGOCIO.responsavel} · {NEGOCIO.documento}
           <br />
           {NEGOCIO.endereco}, {NEGOCIO.cidade}
         </div>

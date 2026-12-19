@@ -22,6 +22,22 @@ export const Block = styled.div`
   p { color: ${({ theme }) => theme.colors.muted}; }
 `
 
+export const Horarios = styled.dl`
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  div { display: grid; gap: 0.1rem; }
+  dt {
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: ${({ theme }) => theme.colors.green};
+  }
+  dd { margin: 0; }
+`
+
 export const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;

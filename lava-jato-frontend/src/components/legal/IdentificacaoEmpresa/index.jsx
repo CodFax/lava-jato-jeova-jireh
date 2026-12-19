@@ -6,7 +6,7 @@ export default function IdentificacaoEmpresa() {
   return (
     <ul>
       <li><b>{NEGOCIO.nome}</b></li>
-      <li>CNPJ/CPF: {NEGOCIO.documento || '(a informar)'}</li>
+      <li>Responsável: {NEGOCIO.responsavel} ({NEGOCIO.documento})</li>
       <li>Endereço: {NEGOCIO.endereco}, {NEGOCIO.cidade}</li>
       <li>E-mail: <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a></li>
       <li>

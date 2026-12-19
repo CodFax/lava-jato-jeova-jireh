@@ -69,7 +69,7 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - **Direitos do titular**: aba "Dados de cliente" no painel para consultar, **corrigir** (nome e WhatsApp, também nos eventos futuros da agenda), **baixar (JSON)** e **apagar** tudo de um WhatsApp. A exclusão tira os eventos da Google Agenda **antes** de apagar no banco; se o Google falhar, nada é apagado e o painel mostra erro para o dono repetir. O telefone vai no corpo de um POST, **nunca na URL**.
 - **Rastreadores**: nenhum. Fontes servidas pelo próprio site. Sem analytics, pixel ou SDK de anúncio.
 - **Fornecedores (operadores)**: Cloudflare (hospedagem e banco), Google (login e agenda do dono), Resend (e-mail ao dono, opcional). Listados na Política. **Pendente**: guardar os DPAs.
-- **Transparência**: rodapé e páginas `/privacidade` e `/termos` com nome, endereço, e-mail e contato. Preço sem taxa extra; pagamento no local (sem compra online, então não há fluxo de arrependimento de 7 dias; cancelamento grátis pelo WhatsApp).
+- **Transparência**: rodapé e páginas `/privacidade` e `/termos` com nome, responsável, CPF, endereço, e-mail e contato. Preço sem taxa extra; pagamento no local por cartão, dinheiro ou Pix (sem compra online, então não há fluxo de arrependimento de 7 dias). Cancelamento grátis pelo WhatsApp com pelo menos 2 h de antecedência; depois disso, taxa de R$ 15,00, informada antes da confirmação. Os Termos mudaram em 18/12/2026, junto com a Política, ainda na versão `2026-12-18` (nenhum texto intermediário chegou a ser publicado).
 - **Denúncias e direito autoral**: canal pelo e-mail informado na Política.
 - **Licenças**: Barlow e Barlow Condensed (SIL OFL 1.1); GSAP (licença sem custo da GreenSock/Webflow; conferir termos atuais antes de publicar). **Fotos do carro** (`src/assets/images/carro/`): **fotos reais**, conforme informado pelo responsável do projeto em 17/12/2026 (originais em `docs/referencias/`, fora do Git). A foto combinada anterior, de origem não confirmada, foi apagada do projeto.
 
@@ -90,10 +90,10 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 | 11 | Não treinar IA com dados | ✅ Declarado na Política. |
 | 12 | Contrato com fornecedores e lista pública | ✅ Lista na Política. ⏳ Guardar os DPAs. |
 | 13 | Incidente: ANPD e usuários em 3 dias úteis; registro por 5 anos | ✅ Procedimento na seção 4. |
-| 14 | Nome, CNPJ/CPF, endereço, e-mail e contato | ⏳ Falta o CNPJ ou CPF. |
+| 14 | Nome, CNPJ/CPF, endereço, e-mail e contato | ✅ Responsável e CPF informados pelo cliente (18/12/2026), no rodapé e nas páginas legais. |
 | 15 | Canal de privacidade | ✅ E-mail na Política. |
 | 16 | Arrependimento de 7 dias | ➖ Não há compra online (pagamento no local); cancelamento grátis. |
-| 17 | Sem taxas escondidas | ✅ Termos: preço do site, sem taxa extra. |
+| 17 | Sem taxas escondidas | ✅ Termos: preço do site, sem taxa extra pelo agendamento. A taxa de cancelamento (R$ 15,00 com menos de 2 h de antecedência, regra do cliente em 18/12/2026) aparece nos Termos, antes do botão de confirmar e na tela de confirmação. ⚠️ Revisão do advogado (CDC). |
 | 18 | Assinatura | ➖ Não há. |
 | 19 | Descadastro em e-mail de marketing | ➖ Não há e-mail de marketing. |
 | 20 | SLA real, nunca 100% | ✅ Termos dizem que o site pode ficar fora do ar. |
@@ -116,7 +116,7 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 
 ## 6. Pendências antes de publicar
 
-- [ ] **CNPJ ou CPF** do responsável (rodapé e políticas mostram "(a informar)").
+- [x] CPF do responsável (18/12/2026).
 - [x] Origem da foto do carro: fotos reais, informado pelo responsável (17/12/2026).
 - [ ] Revisão de advogado da Política e dos Termos.
 - [x] Conferir posições A04–A09 do OWASP Top 10:2025 e repetir `npm audit` (17/12/2026).

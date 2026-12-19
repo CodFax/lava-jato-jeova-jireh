@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import LegalLayout from '../../components/legal/LegalLayout'
 import IdentificacaoEmpresa from '../../components/legal/IdentificacaoEmpresa'
-import { NEGOCIO } from '../../constants/negocio'
+import { NEGOCIO, FORMAS_DE_PAGAMENTO, CANCELAMENTO } from '../../constants/negocio'
+import { formatarPreco } from '../../utils/formatters'
 
 // Texto-base. Precisa de revisão de advogado antes da publicação.
+// Mudou o texto? Atualize POLICY_VERSION no front E no back-end.
 export default function Termos() {
   return (
     <LegalLayout titulo="Termos de Uso">
@@ -13,7 +15,12 @@ export default function Termos() {
       <h2>2. O que o site faz</h2>
       <p>
         Mostra os serviços e preços do lava jato e permite reservar um horário. O agendamento é gratuito. O pagamento é feito
-        no local, pelo preço exibido no site no momento da reserva, sem nenhuma taxa extra pelo agendamento.
+        no local ({FORMAS_DE_PAGAMENTO}), pelo preço exibido no site no momento da reserva, sem nenhuma taxa extra pelo
+        agendamento.
+      </p>
+      <p>
+        Atendemos um veículo por vez. O agendamento online vale de segunda a sábado; aos domingos, só emergências combinadas
+        pelo WhatsApp.
       </p>
 
       <h2>3. Confirmação</h2>
@@ -24,8 +31,13 @@ export default function Termos() {
 
       <h2>4. Cancelar ou remarcar</h2>
       <p>
-        É grátis. Basta avisar pelo WhatsApp {NEGOCIO.whatsappExibicao}, de preferência com antecedência, para liberar o
-        horário para outro cliente. Se precisarmos cancelar por algum imprevisto, avisaremos pelo WhatsApp informado.
+        É grátis se você avisar pelo WhatsApp {NEGOCIO.whatsappExibicao} com pelo menos {CANCELAMENTO.antecedenciaHoras} horas
+        de antecedência do horário marcado. Cancelamento com menos de {CANCELAMENTO.antecedenciaHoras} horas de antecedência
+        gera uma taxa de <b>{formatarPreco(CANCELAMENTO.taxaCentavos)}</b>. Essa regra aparece antes de você confirmar o
+        agendamento.
+      </p>
+      <p>
+        Se precisarmos cancelar por algum imprevisto, avisaremos pelo WhatsApp informado, sem nenhum custo para você.
       </p>
 
       <h2>5. Uso correto</h2>

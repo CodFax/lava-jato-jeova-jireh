@@ -2,11 +2,11 @@ import { useRef } from 'react'
 import Button from '../../Button'
 import Container from '../../Container'
 import Eyebrow from '../../Eyebrow'
-import { NEGOCIO, MAPS_URL, MENSAGEM_WHATSAPP_PADRAO } from '../../../constants/negocio'
+import { NEGOCIO, MAPS_URL, MENSAGEM_WHATSAPP_PADRAO, HORARIOS_DE_ATENDIMENTO, FORMAS_DE_PAGAMENTO } from '../../../constants/negocio'
 import { useRevelarAoRolar } from '../../../hooks/useRevelarAoRolar'
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import MapaIlustrado from './MapaIlustrado'
-import { Section, Grid, Block, Actions } from './styles'
+import { Section, Grid, Block, Horarios, Actions } from './styles'
 
 export default function LocalizacaoSection() {
   const ref = useRef(null)
@@ -24,7 +24,18 @@ export default function LocalizacaoSection() {
               <br />
               {NEGOCIO.cidade}
             </address>
-            <p>Dúvidas ou quer falar com a gente? Chame no WhatsApp: {NEGOCIO.whatsappExibicao}.</p>
+            <Horarios aria-label="Horário de atendimento">
+              {HORARIOS_DE_ATENDIMENTO.map(({ dias, horas }) => (
+                <div key={dias}>
+                  <dt>{dias}</dt>
+                  <dd>{horas}</dd>
+                </div>
+              ))}
+            </Horarios>
+            <p>
+              Pagamento no local: {FORMAS_DE_PAGAMENTO}. Dúvidas? Chame no WhatsApp:{' '}
+              {NEGOCIO.whatsappExibicao}.
+            </p>
             <Actions>
               <Button href={MAPS_URL} external>Abrir no Google Maps</Button>
               <Button variant="ghost" href={linkWhatsApp(MENSAGEM_WHATSAPP_PADRAO)} external>WhatsApp</Button>

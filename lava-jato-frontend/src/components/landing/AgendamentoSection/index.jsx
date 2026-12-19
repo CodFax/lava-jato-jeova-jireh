@@ -5,7 +5,7 @@ import Eyebrow from '../../Eyebrow'
 import { useDisponibilidade } from '../../../hooks/useDisponibilidade'
 import { useRevelarAoRolar } from '../../../hooks/useRevelarAoRolar'
 import { criarAgendamento } from '../../../services/agendamentoService'
-import { POLICY_VERSION } from '../../../constants/negocio'
+import { POLICY_VERSION, FORMAS_DE_PAGAMENTO, CANCELAMENTO } from '../../../constants/negocio'
 import { formatarDiaCurto, formatarDiaLongo, formatarPreco, mascararTelefone, apenasDigitos } from '../../../utils/formatters'
 import { linkWhatsApp } from '../../../utils/whatsapp'
 import Confirmacao from './Confirmacao'
@@ -125,6 +125,13 @@ export default function AgendamentoSection({ servicos, servicoId, onSelecionarSe
                 })}
               </DayStrip>
               {dias.length > 0 && <DicaDeslizar aria-hidden="true">Deslize para ver mais dias →</DicaDeslizar>}
+              <Message>
+                Domingo é só para emergência:{' '}
+                <a href={linkWhatsApp('Olá! Preciso de uma lavagem de emergência no domingo.')} target="_blank" rel="noopener noreferrer">
+                  combine pelo WhatsApp
+                </a>{' '}
+                e conte o motivo.
+              </Message>
             </Step>
 
             {diaEscolhido && (
@@ -163,6 +170,12 @@ export default function AgendamentoSection({ servicos, servicoId, onSelecionarSe
                     {servico.name} · <b>{formatarDiaLongo(form.date)}</b> às <b>{horario}</b> · {formatarPreco(servico.price_cents)}
                   </Message>
                 )}
+                {/* CDC: a taxa de cancelamento precisa estar clara antes de confirmar. */}
+                <Message>
+                  Pagamento no local: {FORMAS_DE_PAGAMENTO}. Para cancelar sem custo, avise pelo WhatsApp com pelo menos{' '}
+                  {CANCELAMENTO.antecedenciaHoras} horas de antecedência; depois disso, é cobrada uma taxa de{' '}
+                  <b>{formatarPreco(CANCELAMENTO.taxaCentavos)}</b>.
+                </Message>
 
                 {/* LGPD: caixa começa DESMARCADA; o servidor grava data/hora e versão do aceite. */}
                 <Consent>
