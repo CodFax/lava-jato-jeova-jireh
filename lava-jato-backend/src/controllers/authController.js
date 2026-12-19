@@ -48,6 +48,7 @@ export async function callback(c) {
     email = await concluirLogin(c.env, { origin: origemDaRequisicao(c), code, fluxo })
   } catch (error) {
     logError('auth:callback', error)
+    await registrarFalha(db, ipHash)
     return voltarAoPainel(c, 'google')
   }
   if (!email) {
