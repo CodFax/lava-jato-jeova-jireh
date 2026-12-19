@@ -1,3 +1,5 @@
+import { AppError } from '../utils/AppError.js'
+import { logError } from '../utils/logger.js'
 import * as agendamentoRepository from '../repositories/agendamentoRepository.js'
 import { atualizarDadosDoCliente, removerEvento } from './googleCalendarService.js'
 import { nowBRT } from '../utils/time.js'
@@ -23,9 +25,17 @@ export async function corrigirDados(env, { phone, name, newPhone }) {
   return { corrigidos, atualizarAgenda }
 }
 
-// Apaga de vez (não só cancela). Retorna a tarefa que remove os eventos da Agenda.
+// Apaga de vez (não só cancela). Tira primeiro da Google Agenda e só depois apaga
+// no banco, que é o único lugar que guarda os ids dos eventos: se o Google falhar,
+// nada é apagado e o dono pode repetir o pedido.
 export async function apagarDados(env, phone) {
-  const ids = await agendamentoRepository.apagarPorTelefone(env.DB, phone)
-  const removerDaAgenda = () => Promise.all(ids.map((id) => removerEvento(env, id)))
-  return { apagados: ids.length, removerDaAgenda }
+  const ids = await agendamentoRepository.idsPorTelefone(env.DB, phone)
+  try {
+    await Promise.all(ids.map((id) => removerEvento(env, id)))
+  } catch (error) {
+    logError('titular:apagar', error)
+    throw new AppError(503, 'Não foi possível apagar os dados da agenda agora. Tente de novo em alguns minutos.')
+  }
+  await agendamentoRepository.apagarIds(env.DB, ids)
+  return ids.length
 }

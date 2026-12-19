@@ -82,15 +82,29 @@ export async function corrigirPorTelefone(db, phone, { name, newPhone }) {
   return result.meta.changes
 }
 
-export async function apagarPorTelefone(db, phone) {
+export async function idsPorTelefone(db, phone) {
   const { results } = await db.prepare('SELECT id FROM bookings WHERE phone = ?').bind(phone).all()
-  await db.prepare('DELETE FROM bookings WHERE phone = ?').bind(phone).run()
   return results.map((row) => row.id)
 }
 
-export function anonimizarAntesDe(db, cutoffDate) {
-  return db
-    .prepare("UPDATE bookings SET name = '[removido]', phone = '' WHERE date < ? AND phone <> ''")
-    .bind(cutoffDate)
-    .run()
+export async function apagarIds(db, ids) {
+  if (!ids.length) return
+  await db.batch(ids.map((id) => db.prepare('DELETE FROM bookings WHERE id = ?').bind(id)))
+}
+
+// Agendamentos vencidos que ainda guardam nome e WhatsApp (em lotes, para caber no
+// limite de chamadas externas por execução do Worker).
+export async function idsParaAnonimizar(db, cutoffDate, limite) {
+  const { results } = await db
+    .prepare("SELECT id FROM bookings WHERE date < ? AND phone <> '' ORDER BY date LIMIT ?")
+    .bind(cutoffDate, limite)
+    .all()
+  return results.map((row) => row.id)
+}
+
+export async function anonimizarIds(db, ids) {
+  if (!ids.length) return
+  await db.batch(
+    ids.map((id) => db.prepare("UPDATE bookings SET name = '[removido]', phone = '' WHERE id = ?").bind(id)),
+  )
 }

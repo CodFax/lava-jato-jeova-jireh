@@ -24,7 +24,5 @@ export async function corrigir(c) {
 // POST /api/painel/titulares/exclusao
 export async function apagar(c) {
   const phone = validarTelefone((await lerCorpoJson(c)).phone)
-  const { apagados, removerDaAgenda } = await apagarDados(c.env, phone)
-  runInBackground(c, 'titular:apagar', removerDaAgenda)
-  return c.json({ ok: true, deleted: apagados })
+  return c.json({ ok: true, deleted: await apagarDados(c.env, phone) })
 }

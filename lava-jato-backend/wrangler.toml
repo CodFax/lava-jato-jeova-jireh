@@ -18,3 +18,7 @@ migrations_dir = "migrations"
 
 [observability]
 enabled = true
+
+# Prazo de guarda (LGPD) todo dia às 06:00 UTC (03:00 em Brasília). Ver src/index.js.
+[triggers]
+crons = ["0 6 * * *"]

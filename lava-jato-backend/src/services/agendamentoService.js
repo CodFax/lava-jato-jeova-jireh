@@ -30,7 +30,8 @@ export async function criarAgendamento(env, dados) {
 
   const { days } = await calcularDisponibilidade(db, dados.date, 1, now)
   const slot = days[0].slots.find((s) => s.time === dados.time)
-  if (!slot || diffDays(now.date, dados.date) > regras.max_days) throw new AppError(409, 'Esse horário não existe.')
+  // A grade pública mostra max_days dias a partir de hoje (hoje + 0 … hoje + max_days - 1).
+  if (!slot || diffDays(now.date, dados.date) >= regras.max_days) throw new AppError(409, 'Esse horário não existe.')
   if (!slot.free) throw new AppError(409, HORARIO_TOMADO)
 
   const booking = { id: newId(), date: dados.date, time: dados.time, name: dados.name, phone: dados.phone }
@@ -54,14 +55,19 @@ export async function criarAgendamento(env, dados) {
   }
   if (!salvo) throw new AppError(409, HORARIO_TOMADO)
 
+  // Independentes: a falha de uma não pode impedir as outras.
   const tarefasPosteriores = async () => {
-    await aplicarPrazoDeGuarda(db)
-    await criarEvento(env, booking, servico)
-    await avisarDono(
-      env,
-      `Novo agendamento: ${servico.name} — ${formatDateBR(booking.date)} ${booking.time}`,
-      `${booking.name} agendou ${servico.name} para ${formatDateBR(booking.date)} às ${booking.time}.\nWhatsApp: ${booking.phone}`,
-    )
+    const resultados = await Promise.allSettled([
+      criarEvento(env, booking, servico),
+      avisarDono(
+        env,
+        `Novo agendamento: ${servico.name} — ${formatDateBR(booking.date)} ${booking.time}`,
+        `${booking.name} agendou ${servico.name} para ${formatDateBR(booking.date)} às ${booking.time}.\nWhatsApp: ${booking.phone}`,
+      ),
+      aplicarPrazoDeGuarda(env),
+    ])
+    const falhas = resultados.filter((r) => r.status === 'rejected').map((r) => r.reason?.message || r.reason)
+    if (falhas.length) throw new Error(falhas.join(' | '))
   }
 
   return {
