@@ -34,6 +34,12 @@ export function fromMinutes(min) {
 
 export const formatDateBR = (date) => date.split('-').reverse().join('/')
 
-export const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s))
+// Só datas que existem no calendário: '2027-02-30' viraria 2027-03-02 e criaria um
+// "apelido" da data real, fora das contagens de vaga e do limite por WhatsApp.
+export const isDate = (s) => {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const d = new Date(`${s}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s
+}
 
 export const isTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s)
