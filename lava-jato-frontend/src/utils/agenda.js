@@ -19,6 +19,10 @@ function inicioEFim({ date, time, service }) {
 const titulo = ({ service }) => `${service.name} – ${NEGOCIO.nome}`
 const local = `${NEGOCIO.endereco}, ${NEGOCIO.cidade}`
 
+// Texto no .ics (RFC 5545): barra, ponto e vírgula, vírgula e quebra de linha precisam
+// de escape; senão um nome de serviço com quebra de linha criaria campos novos no arquivo.
+const textoIcs = (s) => String(s).replace(/[\\;,]/g, '\\$&').replace(/\r\n|\r|\n/g, '\\n')
+
 /**
  * Abre o Google Agenda do cliente com o evento já preenchido; ele só toca em "Salvar".
  * Nome e WhatsApp do cliente ficam de fora de propósito: dado pessoal não vai na URL
@@ -53,8 +57,8 @@ export function linkArquivoAgenda(agendamento) {
     `DTSTAMP:${inicio.slice(0, 8)}T000000Z`,
     `DTSTART;TZID=${FUSO}:${inicio}`,
     `DTEND;TZID=${FUSO}:${fim}`,
-    `SUMMARY:${titulo(agendamento)}`,
-    `LOCATION:${local.replace(/,/g, '\\,')}`,
+    `SUMMARY:${textoIcs(titulo(agendamento))}`,
+    `LOCATION:${textoIcs(local)}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ]

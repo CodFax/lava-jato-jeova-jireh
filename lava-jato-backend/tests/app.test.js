@@ -38,6 +38,15 @@ test('escrita sem JSON é recusada (proteção CSRF)', async () => {
   assert.equal(res.status, 415)
 })
 
+test('Content-Type que só contém "application/json" no meio é recusado', async () => {
+  const res = await pedir('/api/agendamentos', {
+    method: 'POST',
+    headers: { 'content-type': 'text/plain; charset=application/json' },
+    body: '{}',
+  })
+  assert.equal(res.status, 415)
+})
+
 test('corpo acima do limite é recusado', async () => {
   const body = JSON.stringify({ name: 'x'.repeat(20 * 1024) })
   const res = await pedir('/api/agendamentos', {

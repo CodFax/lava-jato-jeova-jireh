@@ -9,8 +9,9 @@ const PORT = Number(process.env.PORT) || 8787
 const { env, ctx, dispose } = await getPlatformProxy({ persist: true })
 const app = createApp()
 
-const server = serve({ fetch: (request) => app.fetch(request, env, ctx), port: PORT }, (info) => {
-  console.log(`API do Lava Jato rodando em http://localhost:${info.port}/api`)
+// Só nesta máquina: o servidor de desenvolvimento não deve ficar visível na rede local.
+const server = serve({ fetch: (request) => app.fetch(request, env, ctx), port: PORT, hostname: '127.0.0.1' }, (info) => {
+  console.log(`API do Lava Jato rodando em http://127.0.0.1:${info.port}/api`)
 })
 
 async function encerrar() {
