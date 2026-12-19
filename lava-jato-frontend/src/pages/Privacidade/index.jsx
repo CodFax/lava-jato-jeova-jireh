@@ -45,7 +45,8 @@ export default function Privacidade() {
       <h2>5. Por quanto tempo guardamos</h2>
       <p>
         Nome e WhatsApp ficam guardados por até {RETENTION_DAYS} dias após a data do agendamento. Depois disso são apagados,
-        e fica só o registro anônimo de que houve um atendimento naquele horário.
+        inclusive da Google Agenda do estabelecimento, e fica só o registro anônimo de que houve um atendimento naquele
+        horário.
       </p>
 
       <h2>6. Seus direitos</h2>
@@ -59,6 +60,11 @@ export default function Privacidade() {
       <p>
         Usamos conexão segura (HTTPS), acesso restrito ao painel do estabelecimento e guardamos só o necessário. Se acontecer
         um incidente com risco relevante para você, avisaremos você e a ANPD nos prazos da lei.
+      </p>
+      <p>
+        Para proteger o site contra robôs e abusos (por exemplo, alguém tentando lotar a agenda), registramos por até 1 dia
+        um código gerado a partir do endereço IP da conexão. Não guardamos o IP em si, e esse código não é usado para
+        nenhuma outra finalidade. Base legal: legítimo interesse em manter o serviço seguro (LGPD, art. 7º, IX).
       </p>
 
       <h2>8. Crianças e adolescentes</h2>

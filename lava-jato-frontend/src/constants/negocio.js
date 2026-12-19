@@ -15,7 +15,7 @@ export const NEGOCIO = {
 }
 
 // Precisa ser igual a lava-jato-backend/src/constants/politica.js.
-export const POLICY_VERSION = '2026-12-16'
+export const POLICY_VERSION = '2026-12-18'
 export const RETENTION_DAYS = 180
 
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
