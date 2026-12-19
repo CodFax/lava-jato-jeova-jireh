@@ -31,6 +31,19 @@ export function inserir(db, agendamento) {
     .run()
 }
 
+// Posição do agendamento na ordem de gravação entre os confirmados do mesmo dia
+// (rowid cresce a cada INSERT, e o banco grava um de cada vez).
+export async function posicaoNoDia(db, id, date) {
+  const row = await db
+    .prepare(
+      `SELECT COUNT(*) AS n FROM bookings
+        WHERE date = ? AND status = 'confirmed' AND rowid <= (SELECT rowid FROM bookings WHERE id = ?)`,
+    )
+    .bind(date, id)
+    .first()
+  return row.n
+}
+
 export async function listarConfirmadosAPartirDe(db, fromDate) {
   const { results } = await db
     .prepare(

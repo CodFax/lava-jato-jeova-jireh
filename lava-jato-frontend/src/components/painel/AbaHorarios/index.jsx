@@ -51,6 +51,9 @@ export default function AbaHorarios() {
           <Label>Veículos ao mesmo tempo
             <Input type="number" min="1" max="20" value={settings.capacity} onChange={(e) => setRegra('capacity', e.target.value)} />
           </Label>
+          <Label>Máximo de veículos por dia
+            <Input type="number" min="1" max="200" value={settings.max_per_day} onChange={(e) => setRegra('max_per_day', e.target.value)} />
+          </Label>
           <Label>Agendar até (dias à frente)
             <Input type="number" min="1" max="90" value={settings.max_days} onChange={(e) => setRegra('max_days', e.target.value)} />
           </Label>

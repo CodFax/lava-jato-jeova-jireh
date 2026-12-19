@@ -59,6 +59,22 @@ test('intervalo de almoço remove os horários', () => {
   assert.ok(dia.slots.some((s) => s.time === '13:00'))
 })
 
+test('depois de uma pausa curta a grade recomeça no fim da pausa', () => {
+  const comPausa = hours.map((h) => ({ ...h, open_time: '05:00', close_time: '17:00', break_start: '10:00', break_end: '10:15' }))
+  const [dia] = montarDias({ ...base, hours: comPausa, now: { date: '2026-12-16', minutes: 0 } })
+  assert.deepEqual(dia.slots.map((s) => s.time), [
+    '05:00', '06:00', '07:00', '08:00', '09:00', '10:15', '11:15', '12:15', '13:15', '14:15', '15:15',
+  ])
+})
+
+test('dia com o máximo de veículos fica lotado', () => {
+  const counts = { '2026-12-16|08:00': 1, '2026-12-16|09:00': 1 }
+  const [cheio] = montarDias({ ...base, counts, settings: { ...settings, max_per_day: 2 }, now: madrugada })
+  assert.ok(cheio.slots.every((s) => !s.free))
+  const [livre] = montarDias({ ...base, counts, settings: { ...settings, max_per_day: 3 }, now: madrugada })
+  assert.ok(livre.slots.some((s) => s.free))
+})
+
 test('dias passados não têm horários', () => {
   const [dia] = montarDias({ ...base, now: { date: '2026-12-17', minutes: 0 } })
   assert.equal(dia.closed, true)

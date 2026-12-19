@@ -55,6 +55,13 @@ export async function criarAgendamento(env, dados) {
   }
   if (!salvo) throw new AppError(409, HORARIO_TOMADO)
 
+  // Limite de veículos por dia. A grade já esconde o dia lotado; isto cobre dois
+  // pedidos simultâneos para horários diferentes: fica quem gravou primeiro.
+  if ((await agendamentoRepository.posicaoNoDia(db, booking.id, booking.date)) > regras.max_per_day) {
+    await agendamentoRepository.apagarIds(db, [booking.id])
+    throw new AppError(409, 'As vagas desse dia acabaram de esgotar. Escolha outro dia.')
+  }
+
   // Independentes: a falha de uma não pode impedir as outras.
   const tarefasPosteriores = async () => {
     const resultados = await Promise.allSettled([

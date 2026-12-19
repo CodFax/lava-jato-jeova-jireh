@@ -11,7 +11,7 @@ import * as agendamentoRepository from '../repositories/agendamentoRepository.js
  * @param {object[]} p.hours     linhas da tabela hours
  * @param {object[]} p.blocks    linhas da tabela blocks
  * @param {object} p.counts      { 'YYYY-MM-DD|HH:MM': agendamentosConfirmados }
- * @param {object} p.settings    { slot_minutes, capacity, min_lead_minutes }
+ * @param {object} p.settings    { slot_minutes, capacity, min_lead_minutes, max_per_day }
  * @param {object} p.now         { date, minutes } em horário de Brasília
  */
 export function montarDias({ from, days, hours, blocks, counts, settings, now }) {
@@ -24,6 +24,8 @@ export function montarDias({ from, days, hours, blocks, counts, settings, now })
     const horario = horarioPorDia[weekdayOf(date)]
     const bloqueiosDoDia = blocks.filter((b) => b.date === date)
     const diaInteiroBloqueado = bloqueiosDoDia.some((b) => !b.start_time && !b.end_time)
+    const agendadosNoDia = Object.entries(counts).reduce((n, [chave, qtd]) => (chave.startsWith(`${date}|`) ? n + qtd : n), 0)
+    const diaLotado = agendadosNoDia >= settings.max_per_day // sem max_per_day: sem limite diário
     const slots = []
 
     if (horario?.enabled && !diaInteiroBloqueado && date >= now.date) {
@@ -33,8 +35,11 @@ export function montarDias({ from, days, hours, blocks, counts, settings, now })
       const pausaFim = horario.break_end ? toMinutes(horario.break_end) : null
 
       for (let t = abre; t + slot <= fecha; t += slot) {
-        const naPausa = pausaInicio !== null && t < pausaFim && t + slot > pausaInicio
-        if (naPausa) continue
+        // Horário que bate na pausa: a grade recomeça no fim da pausa (ex.: 10:15).
+        if (pausaInicio !== null && t < pausaFim && t + slot > pausaInicio) {
+          t = pausaFim - slot
+          continue
+        }
 
         const time = fromMinutes(t)
         const bloqueado = bloqueiosDoDia.some(
@@ -42,7 +47,7 @@ export function montarDias({ from, days, hours, blocks, counts, settings, now })
         )
         const jaPassou = date === now.date && t < now.minutes + settings.min_lead_minutes
         const ocupados = counts[`${date}|${time}`] || 0
-        slots.push({ time, free: !bloqueado && !jaPassou && ocupados < settings.capacity })
+        slots.push({ time, free: !diaLotado && !bloqueado && !jaPassou && ocupados < settings.capacity })
       }
     }
     dias.push({ date, closed: slots.length === 0, slots })

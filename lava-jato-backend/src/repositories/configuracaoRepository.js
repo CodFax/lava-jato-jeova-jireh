@@ -1,6 +1,6 @@
 // Acesso ao banco: regras da agenda (settings) e horários de funcionamento (hours).
 
-const DEFAULTS = { slot_minutes: 60, capacity: 1, max_days: 30, min_lead_minutes: 60 }
+const DEFAULTS = { slot_minutes: 60, capacity: 1, max_days: 30, min_lead_minutes: 60, max_per_day: 4 }
 
 export async function getRegras(db) {
   const { results } = await db.prepare('SELECT key, value FROM settings').all()

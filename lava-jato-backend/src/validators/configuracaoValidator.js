@@ -16,10 +16,12 @@ export function validarConfiguracoes(body) {
     capacity: inteiro(settings?.capacity, 1, 20),
     max_days: inteiro(settings?.max_days, 1, 90),
     min_lead_minutes: inteiro(settings?.min_lead_minutes, 0, 1440),
+    max_per_day: inteiro(settings?.max_per_day, 1, 200),
   }
   if (Object.values(regras).includes(null)) throw new AppError(400, 'Configurações gerais inválidas.')
 
-  if (!Array.isArray(hours) || hours.length !== 7) throw new AppError(400, 'Horários inválidos.')
+  if (!Array.isArray(hours) || hours.length !== 7 || new Set(hours.map((h) => Number(h?.weekday))).size !== 7)
+    throw new AppError(400, 'Horários inválidos.')
   const horarios = hours.map((h) => {
     const weekday = inteiro(h.weekday, 0, 6)
     if (weekday === null) throw new AppError(400, 'Horários inválidos.')
@@ -28,6 +30,8 @@ export function validarConfiguracoes(body) {
     const temPausa = h.break_start || h.break_end
     if (temPausa && (!isTime(h.break_start) || !isTime(h.break_end) || toMinutes(h.break_start) >= toMinutes(h.break_end)))
       throw new AppError(400, 'Intervalo de pausa inválido.')
+    if (temPausa && (toMinutes(h.break_start) < toMinutes(h.open_time) || toMinutes(h.break_end) > toMinutes(h.close_time)))
+      throw new AppError(400, 'A pausa precisa ficar dentro do horário de funcionamento.')
     return {
       weekday,
       enabled: Boolean(h.enabled),
