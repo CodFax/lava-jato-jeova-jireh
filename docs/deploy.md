@@ -56,6 +56,12 @@ npx wrangler secret put OWNER_EMAIL
 npx wrangler secret put MAIL_FROM    # remetente de um domínio verificado no Resend
 ```
 
+### Recomendado: limite de agendamentos também na Cloudflare
+
+O código já limita os agendamentos por conexão (6 por dia) e por WhatsApp (3 em aberto). Como segunda camada, no painel da Cloudflare do domínio, crie em **Security > WAF > Rate limiting rules** uma regra para `POST /api/agendamentos` (por exemplo, 10 requisições por IP a cada 10 minutos, ação "Block"). Confira também nos painéis da Resend e do Google Cloud o limite diário de e-mails e a cota da Calendar API, e se o excedente é cobrado ou bloqueado.
+
+O prazo de guarda (LGPD) roda todo dia sozinho pelo Cron Trigger do `wrangler.toml`; não precisa configurar nada.
+
 ## 6. Publicar
 
 Na raiz:

@@ -20,6 +20,7 @@ Caminhos citados são relativos à raiz do repositório.
 | 16/12/2026 | `npm audit` + GitHub Advisories (estrutura antiga) | GHSA-x8mw-p69m-v3mx, GHSA-gxm5-99cw-xjw9, GHSA-67mh-4wv8-2f99, GHSA-f88m-g3jw-g9cj, GHSA-rgj7-g3m4-5g8c, GHSA-wq5f-xc86-pv6w | Todos em ferramentas de desenvolvimento (vite 5 / wrangler 3). Corrigido com vite 8 e wrangler 4. |
 | 16/12/2026 | `npm audit` + GitHub Advisory (estrutura nova) | https://github.com/advisories/GHSA-rmxm-3fg6-px4f | `@hono/node-server` 1.19.10–2.1.2: `serveStatic` decodifica o caminho duas vezes e pode pular middleware. Usado só no servidor de desenvolvimento e sem `serveStatic`, mas atualizado para **2.1.13** mesmo assim → **0 vulnerabilidades**. ESLint atualizado para a 10 (a 9 saiu de suporte). |
 | 16/12/2026 | Regras internas de segurança e LGPD (enviadas pelo responsável do projeto) | — | Aplicadas nas seções 2 e 3. ECA Digital (Lei 15.211/2025) citado pelas regras internas, **não conferido na fonte oficial**. |
+| 18/12/2026 | Auditoria de segurança completa do código (commit `ec79029`, perfil standard, testes só em sandbox local sem rede) | Relatório fora do repositório: `~/security-audit-skill/lava-jato-jeova-jireh/run-1/REPORT.md` | 1 falha média, 4 baixas e 1 que dependia da configuração da Cloudflare. Todas corrigidas no código; ver seção 7. |
 
 Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Workers, React e Vite, e `npm audit` na raiz.
 
@@ -31,12 +32,13 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 | A01: validar login e permissão em toda requisição | `lava-jato-backend/src/middlewares/requireAdmin.js` roda em **toda** rota de `/api/painel/*`. Confere a assinatura HMAC-SHA256 do cookie `lj_sessao`, a validade (12 h) e se o e-mail **ainda** está em `ADMIN_EMAILS`. Tirar um e-mail da lista corta o acesso na hora. Só existe um papel (dono). Testes: `lava-jato-backend/tests/app.test.js` e `sessao.test.js`. |
 | Sem senha guardada | Login com Google (OAuth 2.0 Authorization Code + **PKCE S256 + state + nonce**), em `lava-jato-backend/src/services/googleOAuthService.js`. O `id_token` vem direto do endpoint de token do Google (canal TLS servidor→Google) e é conferido: `aud`, `iss`, `exp`, `nonce`, `email_verified` e lista de e-mails autorizados. O Google cuida da senha e do 2FA. |
 | Cookies | Sessão: `HttpOnly; Secure; SameSite=Strict; Path=/`, 12 h. Fluxo OAuth (`lj_oauth`): `HttpOnly; Secure; SameSite=Lax`, só em `/api/auth/callback`, 10 min. |
-| Limite de tentativas | `lava-jato-backend/src/services/limiteTentativasService.js`: 5 falhas/15 min por IP e 30/15 min no total, no callback do login. Guarda só o HMAC do IP. |
-| Texto do usuário não confiável | Validação no servidor em `lava-jato-backend/src/validators/` (nome 2–60, WhatsApp 10–11 dígitos, data e hora por regex, serviço existente e ativo, limites das configurações). **Todas** as consultas D1 são parametrizadas (`.bind`) em `src/repositories/`. O React escapa a saída. Campo-isca anti-robô. Corpo limitado a 16 KB (413). Máximo de 3 agendamentos futuros por WhatsApp. |
+| Limite de tentativas | `lava-jato-backend/src/services/limiteTentativasService.js`: 5 falhas/15 min **por IP** no callback do login (inclusive falha na troca do código com o Google). Sem teto geral: ele deixava qualquer anônimo travar o login do dono (auditoria de 18/12/2026). Guarda só o HMAC do IP. |
+| Limite de agendamentos | `lava-jato-backend/src/services/limiteAgendamentoService.js`: no máximo 6 tentativas válidas de agendamento por conexão (HMAC do IP) em 24 h; a tentativa é gravada antes de contar, para pedidos simultâneos não passarem juntos. Somado ao limite de 3 agendamentos futuros por WhatsApp. **Recomendado também**: regra de Rate Limiting da Cloudflare para `POST /api/agendamentos` (ver `docs/deploy.md`). |
+| Texto do usuário não confiável | Validação no servidor em `lava-jato-backend/src/validators/` (nome 2–60, WhatsApp 10–11 dígitos, data **de calendário real** e hora, serviço existente e ativo, limites das configurações, bloqueio de no máximo 120 dias). **Todas** as consultas D1 são parametrizadas (`.bind`) em `src/repositories/`. O React escapa a saída; o arquivo `.ics` escapa o texto (RFC 5545). Campo-isca anti-robô. Corpo limitado a 16 KB (413). Máximo de 3 agendamentos futuros por WhatsApp. |
 | A10: erros | `lava-jato-backend/src/middlewares/errorHandler.js`: erro inesperado vira "Erro interno. Tente novamente em instantes."; o log (`src/utils/logger.js`) leva contexto e mensagem técnica truncada, **sem corpo, token ou dado pessoal**. |
 | Chaves só no servidor | Segredos só em variáveis do Cloudflare (`wrangler secret put`) e, localmente, em `lava-jato-backend/.dev.vars` (fora do Git). Lista em `lava-jato-backend/.dev.vars.example`. Nenhuma chave no bundle do front. |
 | A02: configuração | `lava-jato-frontend/public/_headers`: CSP (`script-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`. Na API, `secureHeaders` do Hono e `Cache-Control: no-store`. Exceção documentada: `style-src 'unsafe-inline'`, porque styled-components e GSAP injetam estilo (não há script inline). |
-| CSRF | Cookie `SameSite=Strict` + escrita na API só com `Content-Type: application/json` (415 caso contrário), em `src/middlewares/jsonOnly.js`. |
+| CSRF | Cookie `SameSite=Strict` + escrita na API só com `Content-Type` exatamente `application/json` (415 caso contrário), em `src/middlewares/jsonOnly.js`. |
 | Reserva dupla | Índice único `(date, time, slot_no)` para agendamentos confirmados. Testado com 4 reservas simultâneas no mesmo horário (capacidade 2): 2 aceitas, 2 recusadas com 409. |
 | A03: cadeia de suprimentos | `package-lock.json` versionado na raiz (workspaces), `npm audit` limpo, poucas dependências de produção (hono; no front react, react-dom, react-router, styled-components, gsap, @fontsource). Scripts de instalação do esbuild e do workerd não foram liberados. |
 | HTTPS | Cloudflare serve só HTTPS + HSTS. |
@@ -62,9 +64,9 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - **Consentimento**: caixa **desmarcada** obrigatória no agendamento. O servidor recusa sem ela ou com versão diferente da política atual (`POLICY_VERSION`). Grava `consent_at` (UTC) e `consent_version`.
 - **Marketing**: não há, então não existe consentimento de marketing a pedir.
 - **Menores**: sem conteúdo restrito, sem rede social embutida, sem anúncio. A Política pede agendamento por maior de 18 anos ou responsável. Nenhum rastreador.
-- **Mínimo necessário**: nome, WhatsApp, serviço, data/hora e registro do aceite.
-- **Prazo de guarda**: 180 dias após a data do agendamento, nome e telefone são anonimizados (`src/services/retencaoService.js`). Tentativas de login: 1 dia.
-- **Direitos do titular**: aba "Dados de cliente" no painel para consultar, **corrigir** (nome e WhatsApp, também nos eventos futuros da agenda), **baixar (JSON)** e **apagar** tudo de um WhatsApp (também apaga os eventos na agenda). O telefone vai no corpo de um POST, **nunca na URL**.
+- **Mínimo necessário**: nome, WhatsApp, serviço, data/hora e registro do aceite. Para segurança, um HMAC do IP por 1 dia (nunca o IP), declarado na Política (seção 7) com base no legítimo interesse; `POLICY_VERSION` subiu para `2026-12-18` nos dois lados em 18/12/2026.
+- **Prazo de guarda**: 180 dias após a data do agendamento, o evento sai da Google Agenda do dono e só então nome e telefone são anonimizados no banco (`src/services/retencaoService.js`). Roda após cada agendamento e num Cron Trigger diário (`wrangler.toml`, `src/index.js`), em lotes de 20; se o Google falhar, tenta de novo na próxima execução. Tentativas de login e de agendamento (HMAC do IP): 1 dia.
+- **Direitos do titular**: aba "Dados de cliente" no painel para consultar, **corrigir** (nome e WhatsApp, também nos eventos futuros da agenda), **baixar (JSON)** e **apagar** tudo de um WhatsApp. A exclusão tira os eventos da Google Agenda **antes** de apagar no banco; se o Google falhar, nada é apagado e o painel mostra erro para o dono repetir. O telefone vai no corpo de um POST, **nunca na URL**.
 - **Rastreadores**: nenhum. Fontes servidas pelo próprio site. Sem analytics, pixel ou SDK de anúncio.
 - **Fornecedores (operadores)**: Cloudflare (hospedagem e banco), Google (login e agenda do dono), Resend (e-mail ao dono, opcional). Listados na Política. **Pendente**: guardar os DPAs.
 - **Transparência**: rodapé e páginas `/privacidade` e `/termos` com nome, endereço, e-mail e contato. Preço sem taxa extra; pagamento no local (sem compra online, então não há fluxo de arrependimento de 7 dias; cancelamento grátis pelo WhatsApp).
@@ -124,3 +126,18 @@ Repetir esta pesquisa **antes de publicar**: avisos novos do Hono, Cloudflare Wo
 - [ ] Guardar DPAs (Cloudflare, Google, Resend).
 - [ ] Repetir esta pesquisa e o `npm audit` no dia da publicação.
 - [ ] Avaliar as atualizações grandes ainda não feitas: Hono 5, React 19, React Router 8.
+- [ ] Na Cloudflare: regra de Rate Limiting para `POST /api/agendamentos` e conferir as cotas da Resend e da Calendar API.
+- [ ] Aplicar a migration `0003_limite_agendamento.sql` em produção (`npm run db:migrate:remote`).
+
+## 7. Auditoria de 18/12/2026: o que foi corrigido
+
+| Achado | Severidade | Correção |
+|---|---|---|
+| Qualquer anônimo travava o login do dono com 30 falhas de 6 IPs (teto geral de tentativas) | Média | Limite só por IP (`limiteTentativasService.js`). |
+| Agendamento sem limite real (o limite por WhatsApp usa o número que a própria pessoa digita) | A validar (Cloudflare) | Limite por conexão (`limiteAgendamentoService.js`, migration `0003`). |
+| Bloqueio acima de 120 dias era cortado sem aviso e reabria dias | Baixa | Recusa com 400 no `bloqueioValidator.js`. |
+| Prazo de guarda apagava só o banco e deixava nome e WhatsApp na Google Agenda | Baixa | Remove da Agenda antes de anonimizar; Cron Trigger diário. |
+| Exclusão do titular apagava o banco antes da Agenda; falha do Google deixava o evento para sempre | Baixa | Agenda primeiro, banco depois; erro 503 para o dono repetir. |
+| Datas inexistentes (ex.: 30/02) viravam apelido de uma data real e furavam capacidade e limites | Baixa | `isDate` exige data de calendário real. |
+
+Reforços aplicados junto: `jsonOnly` compara o tipo exato; o servidor de desenvolvimento escuta só em `127.0.0.1`; o `.ics` escapa o texto; a criação de agendamento respeita o mesmo último dia da grade (`max_days`); as tarefas após o agendamento (Agenda, e-mail, retenção) rodam de forma independente. Reforços que ficaram como recomendação estão no relatório da auditoria.
